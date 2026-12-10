@@ -22,6 +22,8 @@ struct QRwSekundeApp: App {
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // Testy jednostkowe uruchamiają aplikację jako gospodarza — bez skrótów i paneli.
+        guard NSClassFromString("XCTestCase") == nil else { return }
         AppModel.shared.start()
     }
 }
@@ -33,9 +35,11 @@ private struct MenuContent: View {
     var body: some View {
         Text("QR w sekundę \(Theme.versionLabel)")
         Divider()
-        Button("Kod QR ze schowka") { model.generateFromClipboard() }
+        Button(HotKeyCenter.Action.generate.title) { model.generateFromClipboard() }
+            .keyboardShortcut(model.settings.generateShortcut?.menuShortcut)
         Button("Kod QR z wpisanego tekstu…") { model.generateFromTyping() }
-        Button("Skanuj kod QR z ekranu") { model.scanScreen() }
+        Button(HotKeyCenter.Action.scan.title) { model.scanScreen() }
+            .keyboardShortcut(model.settings.scanShortcut?.menuShortcut)
         Divider()
         Button("Zakończ") { NSApp.terminate(nil) }
             .keyboardShortcut("q")

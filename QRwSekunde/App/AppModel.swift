@@ -3,17 +3,64 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 /// Wspólny stan aplikacji: ustawienia i panele. Tu zaczynają się obie akcje (z menu i ze skrótów).
-@MainActor
+@MainActor @Observable
 final class AppModel {
     static let shared = AppModel()
 
     let settings = SettingsStore()
     let panels = PanelController()
+    @ObservationIgnored private let hotkeys = HotKeyCenter()
+
+    /// Skróty, których nie udało się ustawić (np. zajęte przez inną aplikację) — do pokazania w Ustawieniach.
+    private(set) var shortcutProblems: [HotKeyCenter.Action: String] = [:]
 
     /// Trwa skanowanie — kolejne naciśnięcia skrótu są w tym czasie pomijane.
     private var isScanning = false
 
-    func start() {}
+    func start() {
+        hotkeys.onAction = { [weak self] action in
+            switch action {
+            case .generate: self?.generateFromClipboard()
+            case .scan: self?.scanScreen()
+            }
+        }
+        applyShortcuts()
+    }
+
+    // MARK: - Skróty
+
+    /// Rejestruje skróty z ustawień i zapisuje, które się nie udały.
+    func applyShortcuts() {
+        var problems: [HotKeyCenter.Action: String] = [:]
+        for action in HotKeyCenter.Action.allCases {
+            let shortcut = settings.shortcut(for: action)
+            if case .failure(let error) = hotkeys.register(shortcut, for: action) {
+                let name = shortcut?.displayString ?? ""
+                switch error {
+                case .taken: problems[action] = "\(name) jest już zajęty przez inną aplikację. Wybierz inny skrót."
+                case .failed(let status): problems[action] = "Nie udało się ustawić \(name) (błąd \(status))."
+                }
+            }
+        }
+        shortcutProblems = problems
+    }
+
+    /// Na czas nagrywania nowego skrótu stare nie działają (inaczej nie dałoby się ich nagrać ponownie).
+    func pauseShortcuts() {
+        hotkeys.unregisterAll()
+    }
+
+    /// Zapisuje nowy skrót. Zwraca opis problemu, gdy ten sam skrót ma już druga akcja.
+    func setShortcut(_ shortcut: Shortcut?, for action: HotKeyCenter.Action) -> String? {
+        if let shortcut,
+           let other = HotKeyCenter.Action.allCases.first(where: { $0 != action && settings.shortcut(for: $0) == shortcut }) {
+            applyShortcuts()
+            return "\(shortcut.displayString) jest już ustawiony dla „\(other.title)”."
+        }
+        settings.setShortcut(shortcut, for: action)
+        applyShortcuts()
+        return nil
+    }
 
     // MARK: - Kod QR ze schowka
 
