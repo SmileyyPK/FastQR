@@ -19,6 +19,10 @@ final class AppModel {
 
     @ObservationIgnored private var settingsWindow: NSWindow?
 
+    /// Nowsze wydanie z GitHuba (wtedy menu ma pozycję „Pobierz nową wersję”).
+    private(set) var updateRelease: AppRelease?
+    @ObservationIgnored private var announcedUpdate = ""
+
     func start() {
         hotkeys.onAction = { [weak self] action in
             switch action {
@@ -28,6 +32,46 @@ final class AppModel {
         }
         applyShortcuts()
         showWelcomeOnFirstLaunch()
+        if UpdateChecker.autoCheckAllowed {
+            // FastQR działa w pasku menu całymi dniami: sprawdzamy przy starcie i raz na dobę.
+            Task { [weak self] in
+                try? await Task.sleep(for: .seconds(5))
+                while !Task.isCancelled {
+                    await self?.checkForUpdates(manual: false)
+                    try? await Task.sleep(for: .seconds(24 * 60 * 60))
+                }
+            }
+        }
+    }
+
+    // MARK: - Aktualizacje
+
+    func checkForUpdates(manual: Bool = true) async {
+        do {
+            if let release = try await UpdateChecker.check(repo: "FastQR", app: "FastQR") {
+                updateRelease = release
+                if manual || (release.version != announcedUpdate && !panels.isShowing) {
+                    announcedUpdate = release.version
+                    showMessage(header: "Aktualizacja", title: "Nowa wersja \(release.version)",
+                                message: "Pobierz ją i zastąp FastQR w folderze Aplikacje. Ustawienia i skróty zostaną.",
+                                actions: [.init(title: "Pobierz", primary: true) { [weak self] in self?.downloadUpdate() },
+                                          .init(title: "Później") { [weak self] in self?.panels.close() }])
+                }
+            } else if manual {
+                showMessage(header: "Aktualizacja", title: "Masz najnowszą wersję",
+                            message: "FastQR \(UpdateChecker.currentVersion) jest aktualny.",
+                            actions: [.init(title: "Gotowe", primary: true) { [weak self] in self?.panels.close() }])
+            }
+        } catch {
+            guard manual else { return }
+            showMessage(header: "Aktualizacja", title: "Nie udało się sprawdzić",
+                        message: error.localizedDescription,
+                        actions: [.init(title: "Gotowe", primary: true) { [weak self] in self?.panels.close() }])
+        }
+    }
+
+    func downloadUpdate() {
+        if let release = updateRelease { open(release.downloadURL) }
     }
 
     // MARK: - Okna
