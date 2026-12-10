@@ -1,9 +1,9 @@
 import SwiftUI
 
-/// QR w sekundę: tekst lub link ze schowka zamienia się w kod QR, a drugi skrót skanuje kod z ekranu.
+/// FastQR: tekst lub link ze schowka zamienia się w kod QR, a drugi skrót skanuje kod z ekranu.
 /// Aplikacja działa tylko w pasku menu (`LSUIElement = YES`).
 @main
-struct QRwSekundeApp: App {
+struct FastQRApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     init() {
@@ -33,7 +33,7 @@ private struct MenuContent: View {
     let model: AppModel
 
     var body: some View {
-        Text("QR w sekundę \(Theme.versionLabel)")
+        Text("FastQR \(Theme.versionLabel)")
         Divider()
         Button(HotKeyCenter.Action.generate.title) { model.generateFromClipboard() }
             .keyboardShortcut(model.settings.generateShortcut?.menuShortcut)

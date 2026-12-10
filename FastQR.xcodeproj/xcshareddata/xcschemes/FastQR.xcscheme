@@ -16,10 +16,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "EDB4A7ADEF541AEF02A4ABC1"
-               BuildableName = "QRwSekunde.app"
-               BlueprintName = "QRwSekunde"
-               ReferencedContainer = "container:QRwSekunde.xcodeproj">
+               BlueprintIdentifier = "8052579163F5291B5FE5B52D"
+               BuildableName = "FastQR.app"
+               BlueprintName = "FastQR"
+               ReferencedContainer = "container:FastQR.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -30,10 +30,10 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1DB8086E48D0E8353478705C"
-               BuildableName = "QRwSekundeTests.xctest"
-               BlueprintName = "QRwSekundeTests"
-               ReferencedContainer = "container:QRwSekunde.xcodeproj">
+               BlueprintIdentifier = "08C5594EDA8712E4694DF939"
+               BuildableName = "FastQRTests.xctest"
+               BlueprintName = "FastQRTests"
+               ReferencedContainer = "container:FastQR.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -47,10 +47,10 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "EDB4A7ADEF541AEF02A4ABC1"
-            BuildableName = "QRwSekunde.app"
-            BlueprintName = "QRwSekunde"
-            ReferencedContainer = "container:QRwSekunde.xcodeproj">
+            BlueprintIdentifier = "8052579163F5291B5FE5B52D"
+            BuildableName = "FastQR.app"
+            BlueprintName = "FastQR"
+            ReferencedContainer = "container:FastQR.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
       <Testables>
@@ -59,10 +59,10 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1DB8086E48D0E8353478705C"
-               BuildableName = "QRwSekundeTests.xctest"
-               BlueprintName = "QRwSekundeTests"
-               ReferencedContainer = "container:QRwSekunde.xcodeproj">
+               BlueprintIdentifier = "08C5594EDA8712E4694DF939"
+               BuildableName = "FastQRTests.xctest"
+               BlueprintName = "FastQRTests"
+               ReferencedContainer = "container:FastQR.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -83,10 +83,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "EDB4A7ADEF541AEF02A4ABC1"
-            BuildableName = "QRwSekunde.app"
-            BlueprintName = "QRwSekunde"
-            ReferencedContainer = "container:QRwSekunde.xcodeproj">
+            BlueprintIdentifier = "8052579163F5291B5FE5B52D"
+            BuildableName = "FastQR.app"
+            BlueprintName = "FastQR"
+            ReferencedContainer = "container:FastQR.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -100,10 +100,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "EDB4A7ADEF541AEF02A4ABC1"
-            BuildableName = "QRwSekunde.app"
-            BlueprintName = "QRwSekunde"
-            ReferencedContainer = "container:QRwSekunde.xcodeproj">
+            BlueprintIdentifier = "8052579163F5291B5FE5B52D"
+            BuildableName = "FastQR.app"
+            BlueprintName = "FastQR"
+            ReferencedContainer = "container:FastQR.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

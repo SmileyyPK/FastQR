@@ -35,7 +35,7 @@ final class HotKeyCenter {
         var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
         let status = InstallEventHandler(GetApplicationEventTarget(), hotKeyHandler, 1, &spec,
                                          Unmanaged.passUnretained(self).toOpaque(), &handler)
-        if status != noErr { NSLog("QRwSekunde: InstallEventHandler error \(status)") }
+        if status != noErr { NSLog("FastQR: InstallEventHandler error \(status)") }
     }
 
     /// Ustawia skrót dla akcji (`nil` — bez skrótu). Poprzedni skrót tej akcji jest zwalniany.

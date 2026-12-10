@@ -1,6 +1,6 @@
 import Carbon.HIToolbox
 import XCTest
-@testable import QRwSekunde
+@testable import FastQR
 
 final class ShortcutTests: XCTestCase {
     func testDefaults() {
@@ -43,7 +43,7 @@ final class ShortcutTests: XCTestCase {
 
     @MainActor
     func testSettingsKeepDisabledShortcutAndDefaults() throws {
-        let suite = "QRwSekundeTests-\(UUID().uuidString)"
+        let suite = "FastQRTests-\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
 

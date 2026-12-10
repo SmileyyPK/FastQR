@@ -1,4 +1,4 @@
-name: QRwSekunde
+name: FastQR
 options:
   bundleIdPrefix: pl.smileyy
   deploymentTarget:
@@ -9,18 +9,18 @@ settings:
     SWIFT_VERSION: "5.0"
     MACOSX_DEPLOYMENT_TARGET: "14.0"
 targets:
-  QRwSekunde:
+  FastQR:
     type: application
     platform: macOS
     sources:
-      - path: QRwSekunde
+      - path: FastQR
     settings:
       base:
-        PRODUCT_NAME: QRwSekunde
-        PRODUCT_BUNDLE_IDENTIFIER: pl.smileyy.QRwSekunde
+        PRODUCT_NAME: FastQR
+        PRODUCT_BUNDLE_IDENTIFIER: pl.smileyy.FastQR
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_LSUIElement: YES
-        INFOPLIST_KEY_CFBundleDisplayName: "QR w sekundę"
+        INFOPLIST_KEY_CFBundleDisplayName: "FastQR"
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
         INFOPLIST_KEY_NSHumanReadableCopyright: "© 2026 Smileyy"
         MARKETING_VERSION: "1.0"
@@ -32,28 +32,28 @@ targets:
         ENABLE_USER_SCRIPT_SANDBOXING: YES
         DEAD_CODE_STRIPPING: YES
         SWIFT_EMIT_LOC_STRINGS: NO
-  QRwSekundeTests:
+  FastQRTests:
     type: bundle.unit-test
     platform: macOS
     sources:
-      - path: QRwSekundeTests
+      - path: FastQRTests
     dependencies:
-      - target: QRwSekunde
+      - target: FastQR
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: pl.smileyy.QRwSekundeTests
+        PRODUCT_BUNDLE_IDENTIFIER: pl.smileyy.FastQRTests
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_STYLE: Manual
         CODE_SIGN_IDENTITY: "-"
         DEVELOPMENT_TEAM: ""
         BUNDLE_LOADER: "$(TEST_HOST)"
-        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/QRwSekunde.app/Contents/MacOS/QRwSekunde"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/FastQR.app/Contents/MacOS/FastQR"
 schemes:
-  QRwSekunde:
+  FastQR:
     build:
       targets:
-        QRwSekunde: all
-        QRwSekundeTests: [test]
+        FastQR: all
+        FastQRTests: [test]
     test:
       targets:
-        - QRwSekundeTests
+        - FastQRTests

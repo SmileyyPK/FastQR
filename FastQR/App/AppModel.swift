@@ -60,7 +60,7 @@ final class AppModel {
         let scan = settings.scanShortcut?.displayString ?? "—"
         showMessage(
             header: "Witaj",
-            title: "QR w sekundę działa w pasku menu",
+            title: "FastQR działa w pasku menu",
             message: """
             \(generate) zamienia tekst lub link ze schowka w kod QR.
             \(scan) szuka kodu QR na ekranie i odczytuje go.
@@ -251,7 +251,7 @@ final class AppModel {
             message: """
             Żeby znaleźć kod, aplikacja robi zrzut ekranu tylko w pamięci. Nic nie jest zapisywane ani wysyłane.
 
-            Włącz „QR w sekundę” w Ustawieniach systemowych → Prywatność i ochrona → Nagrywanie ekranu i dźwięku z systemu, a potem uruchom aplikację ponownie.
+            Włącz „FastQR” w Ustawieniach systemowych → Prywatność i ochrona → Nagrywanie ekranu i dźwięku z systemu, a potem uruchom aplikację ponownie.
             """,
             actions: [
                 .init(title: "Otwórz Ustawienia", primary: true) { [weak self] in self?.openScreenRecordingSettings() },

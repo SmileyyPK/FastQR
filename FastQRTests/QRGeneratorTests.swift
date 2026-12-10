@@ -1,5 +1,5 @@
 import XCTest
-@testable import QRwSekunde
+@testable import FastQR
 
 final class QRGeneratorTests: XCTestCase {
     /// „Oczko” 7×7 w rogu: ciemna ramka, jasny pierścień, ciemny środek 3×3.

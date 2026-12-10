@@ -1,5 +1,5 @@
 import XCTest
-@testable import QRwSekunde
+@testable import FastQR
 
 /// Kod zrobiony przez generator musi dać się odczytać skanerem — także po polsku i na dużym „ekranie”.
 final class QRDetectorTests: XCTestCase {

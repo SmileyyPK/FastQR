@@ -1,5 +1,5 @@
 import XCTest
-@testable import QRwSekunde
+@testable import FastQR
 
 final class PayloadTests: XCTestCase {
     func testLinks() {

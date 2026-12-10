@@ -4,14 +4,14 @@ import SwiftUI
 
 // MARK: - Nagłówki i etykiety
 
-/// Pasek marki: ikonka z kodem QR, „QR w sekundę.” i drobna etykieta po prawej.
+/// Pasek marki: ikonka z kodem QR, „FastQR.” i drobna etykieta po prawej.
 struct BrandBar: View {
     var trailing: String = Theme.versionLabel
 
     var body: some View {
         HStack(spacing: 10) {
             AppIconTile(size: 26)
-            Text("\(Text("QR w sekundę"))\(Text(".").foregroundStyle(Theme.red))")
+            Text("\(Text("FastQR"))\(Text(".").foregroundStyle(Theme.red))")
                 .font(Theme.sans(15, .bold))
                 .foregroundStyle(Theme.text)
             Spacer()

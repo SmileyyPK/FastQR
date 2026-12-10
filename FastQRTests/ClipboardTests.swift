@@ -1,11 +1,11 @@
 import XCTest
-@testable import QRwSekunde
+@testable import FastQR
 
 final class ClipboardTests: XCTestCase {
     private var pasteboard: NSPasteboard!
 
     override func setUp() {
-        pasteboard = NSPasteboard(name: NSPasteboard.Name("QRwSekundeTests-\(UUID().uuidString)"))
+        pasteboard = NSPasteboard(name: NSPasteboard.Name("FastQRTests-\(UUID().uuidString)"))
     }
 
     override func tearDown() {
