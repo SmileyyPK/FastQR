@@ -5,14 +5,16 @@
 <h1 align="center">FastQR</h1>
 
 <p align="center">
-  <b>Kody QR pod skrótem klawiszowym na macOS.</b><br>
+  <b>Kody QR pod skrótem klawiszowym na macOS i Windows.</b><br>
   Tekst lub link ze schowka zamienia się w kod QR, a drugi skrót odczytuje kod z ekranu.
 </p>
 
 <p align="center">
   <a href="https://github.com/SmileyyPK/FastQR/releases/latest"><img src="https://img.shields.io/github/v/release/SmileyyPK/FastQR?label=wydanie&color=ff2a3d" alt="Najnowsze wydanie"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-111?logo=apple" alt="macOS 14+">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Windows 10 i 11">
   <img src="https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white" alt="Swift">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-uniwersalna-333" alt="Apple Silicon i Intel">
   <img src="https://img.shields.io/badge/internet-niepotrzebny-2ea043" alt="Działa offline">
   <a href="https://github.com/SmileyyPK/FastQR/actions/workflows/tests.yml"><img src="https://github.com/SmileyyPK/FastQR/actions/workflows/tests.yml/badge.svg" alt="Testy"></a>
@@ -28,19 +30,21 @@
 
 ## W skrócie
 
-| Skrót | Co się dzieje |
-|:---:|---|
-| **⌃⌥Q** | Tekst lub link ze schowka **od razu** staje się kodem QR w okienku na środku ekranu. Możesz go skopiować jako obrazek, zapisać jako PNG albo przeciągnąć do innej aplikacji. |
-| **⌃⌥S** | Aplikacja **szuka kodu QR na ekranie** i go odczytuje. Tekst trafia do schowka, a link otworzysz jednym kliknięciem. |
+| macOS | Windows | Co się dzieje |
+|:---:|:---:|---|
+| **⌃⌥Q** | **Ctrl+Alt+Q** | Tekst lub link ze schowka **od razu** staje się kodem QR w okienku na środku ekranu. Możesz go skopiować jako obrazek albo zapisać jako PNG. |
+| **⌃⌥S** | **Ctrl+Alt+W** | Aplikacja **szuka kodu QR na ekranie** i go odczytuje. Tekst trafia do schowka, a link otworzysz jednym kliknięciem. |
 
-Aplikacja mieszka w pasku menu (ikona kodu QR), nie ma ikony w Docku, nie łączy się
-z internetem i nie zbiera żadnych danych.
+Na Macu aplikacja mieszka w pasku menu, a na Windowsie w zasobniku obok zegara. Nie łączy się
+z internetem i nie zbiera żadnych danych. Obie wersje wyglądają i działają tak samo; różnice
+są opisane w sekcji [Wersja na Windows](#-wersja-na-windows).
 
 ## Spis treści
 
 - [Funkcje](#funkcje)
 - [Pobierz](#-pobierz)
 - [Pierwsze uruchomienie](#pierwsze-uruchomienie)
+- [Wersja na Windows](#-wersja-na-windows)
 - [Jak używać](#jak-używać)
   - [Tworzenie kodu ze schowka](#tworzenie-kodu-ze-schowka)
   - [Skanowanie kodu z ekranu](#skanowanie-kodu-z-ekranu)
@@ -94,12 +98,21 @@ i na stronie [smileyypk.github.io](https://smileyypk.github.io):
 | System | Plik |
 |---|---|
 | macOS 14 Sonoma lub nowszy (Apple Silicon i Intel) | [FastQR-macOS.zip](https://github.com/SmileyyPK/FastQR/releases/latest/download/FastQR-macOS.zip) |
+| Windows 10 i 11 (64-bit) | [FastQR-Windows.exe](https://github.com/SmileyyPK/FastQR/releases/latest/download/FastQR-Windows.exe) |
+
+**macOS:**
 
 1. Pobierz i rozpakuj `FastQR-macOS.zip`.
 2. Przeciągnij `FastQR.app` do folderu **Aplikacje**.
 3. Uruchom aplikację (patrz niżej, co zrobić przy pierwszym uruchomieniu).
 
+**Windows:** pobierz `FastQR-Windows.exe` i uruchom. To jeden plik, bez instalatora. Możesz go
+przenieść w dowolne miejsce, np. do `Dokumenty\Programy`, a w Ustawieniach włączyć uruchamianie
+przy starcie Windowsa.
+
 ## Pierwsze uruchomienie
+
+Na Macu (Windows: patrz [Wersja na Windows](#-wersja-na-windows)):
 
 1. **Ostrzeżenie macOS.** Aplikacja nie jest podpisana płatnym certyfikatem Apple, więc za pierwszym
    razem macOS jej nie otworzy. Wejdź w **Ustawienia systemowe → Prywatność i ochrona**, przewiń w dół
@@ -113,6 +126,40 @@ i na stronie [smileyypk.github.io](https://smileyypk.github.io):
    ponownym uruchomieniu.
 
 > Tworzenie kodów ze schowka (⌃⌥Q) działa od razu i nie wymaga żadnych zgód.
+
+## 🪟 Wersja na Windows
+
+Ta sama aplikacja, napisana w Pythonie (folder [`windows/`](windows)), z tym samym wyglądem,
+okienkami i Ustawieniami co na Macu.
+
+**Pierwsze uruchomienie.** Program nie jest podpisany płatnym certyfikatem, więc Windows może pokazać
+niebieskie okno **„System Windows ochronił ten komputer”**. Kliknij **Więcej informacji → Uruchom mimo to**.
+Potem pojawi się powitanie, a ikona FastQR trafi do zasobnika obok zegara (czasem schowana pod strzałką **^**;
+możesz ją przeciągnąć na pasek, żeby była zawsze widoczna).
+
+| Akcja | Skrót | Gdzie |
+|---|---|---|
+| Kod QR ze schowka | **Ctrl+Alt+Q** | wszędzie |
+| Skanuj ekran | **Ctrl+Alt+W** | wszędzie |
+| Zamknij okienko | **Esc** | w okienku |
+
+**Dlaczego Ctrl+Alt+W, a nie S jak na Macu?** Na polskiej klawiaturze Ctrl+Alt działa jak prawy Alt,
+więc Ctrl+Alt+S wpisuje „ś”. Skrót na tej literze zabrałby Ci polski znak. Z tego samego powodu
+przy nagrywaniu skrótu FastQR odrzuca Ctrl+Alt + A, C, E, L, N, O, S, X, Z i podpowiada, co zrobić.
+
+**Czym się różni od wersji na Maca:**
+
+| | macOS | Windows |
+|---|---|---|
+| Gdzie jest ikona | pasek menu | zasobnik systemowy (obok zegara) |
+| Zgoda na zrzut ekranu | trzeba włączyć w Ustawieniach systemowych | niepotrzebna |
+| Przeciąganie kodu do innej aplikacji | ✓ | – (zostaje „Kopiuj obraz” i „Zapisz PNG…”) |
+| Odczyt kodów | Vision (Apple) | [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp) |
+| Autostart | Elementy logowania | klucz `Run` w rejestrze użytkownika |
+| Ustawienia | `UserDefaults` | `%APPDATA%\FastQR\settings.json` |
+
+Skopiowany kod trafia do schowka jednocześnie jako obrazek (Paint, Word, komunikatory) i jako PNG
+(przeglądarki), więc wkleisz go praktycznie wszędzie. Można uruchomić tylko jedną kopię programu naraz.
 
 ## Jak używać
 
@@ -243,7 +290,8 @@ Do linków warto używać krótkich adresów.
   możesz najwyżej skopiować.
 - 🔐 **Minimum uprawnień.** Bez Dostępności i bez Monitorowania wejścia. Zgoda na nagrywanie ekranu
   jest potrzebna tylko do skanowania.
-- 📂 **Ustawienia** są zapisane lokalnie w `UserDefaults` (`pl.smileyy.FastQR`).
+- 📂 **Ustawienia** są zapisane lokalnie: na Macu w `UserDefaults` (`pl.smileyy.FastQR`),
+  na Windowsie w `%APPDATA%\FastQR\settings.json`.
 
 ## Rozwiązywanie problemów
 
@@ -309,6 +357,8 @@ sudo xcode-select -s /Applications/Xcode.app
 
 ## Budowanie ze źródeł
 
+### macOS
+
 **Wymagania:** macOS 14+, **Xcode 15** lub nowszy (projekt testowany na Xcode 26.1). Bez zewnętrznych
 zależności, bez konta deweloperskiego.
 
@@ -347,6 +397,30 @@ Testy sprawdzają:
   niebezpiecznych adresów (`file:`, `javascript:` i podobnych);
 - **schowek:** usuwanie spacji, pomijanie plików z dysku, kopiowanie PNG;
 - **skróty:** zasady nagrywania, nazwy klawiszy, zapis w ustawieniach (także wyłączonego skrótu).
+
+### Wersja na Windows
+
+**Wymagania:** Python 3.12. Kod i testy logiki działają też na Macu, ale skróty globalne, zasobnik,
+schowek z obrazkami i autostart są tylko na Windowsie.
+
+```powershell
+cd windows
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements-dev.txt
+python -m fastqr            # uruchomienie
+python -m pytest            # testy
+pip install pyinstaller
+python packaging\build.py   # dist\upload\FastQR-Windows.exe
+```
+
+Testy Pythona (25) sprawdzają rozpoznawanie zawartości (te same przypadki co w Swifcie), tworzenie
+kodów i ich odczyt przez skaner (polskie znaki, emoji, Wi-Fi, kilka kodów na jednym „ekranie”),
+zasady nagrywania skrótów (w tym polskie znaki pod Ctrl+Alt), zapis ustawień i otwieranie
+każdego okna. Budowanie `.exe` kończy się testem spakowanego programu: odczytuje kod, który sam
+zrobił, i sprawdza, czy ma czcionki.
+
+### Wspólne
 
 **Projekt Xcode** powstaje z `project.yml` narzędziem [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 Po dodaniu nowych plików: `xcodegen generate`.
@@ -405,13 +479,40 @@ skrót jeszcze raz. Nagrywanie działa tylko w oknie Ustawień i kończy się pr
 aplikacji, więc po zamknięciu fokus od razu wraca do poprzedniej aplikacji. Pojawia się na monitorze,
 na którym jest kursor.
 
+**Wersja na Windows** (`windows/fastqr/`) ma te same części w Pythonie:
+
+```
+windows/
+├── fastqr/
+│   ├── app.py              // obie akcje, okienka, skanowanie w tle, powitanie
+│   ├── qr.py               // segno: tekst → siatka modułów → ostry PNG z marginesem
+│   ├── scanner.py          // mss: zrzut każdego monitora w pamięci; zxing-cpp: szukanie kodów
+│   ├── payload.py          // link, e-mail, telefon, Wi-Fi albo tekst
+│   ├── shortcut.py         // model skrótu (RegisterHotKey), nazwy klawiszy, zasady nagrywania
+│   ├── winsys.py           // WinAPI: skróty globalne, schowek, autostart, jedna kopia programu
+│   ├── panels.py           // pływające okienka (customtkinter)
+│   ├── settings_window.py  // okno Ustawień
+│   ├── settings.py         // ustawienia w JSON
+│   ├── tray.py             // ikona w zasobniku (pystray)
+│   ├── theme.py, fonts.py  // motyw czarno-czerwony i czcionki strony
+│   └── assets/             // ikona i czcionki
+├── tests/                  // pytest
+└── packaging/              // PyInstaller → FastQR-Windows.exe
+```
+
+Skróty używają `RegisterHotKey` we własnym wątku z pętlą komunikatów, a kliknięcia z zasobnika
+i wyniki skanowania trafiają do okien przez kolejkę, bo Tk działa tylko w jednym wątku.
+Okienko z kodem rysuje obrazek od razu w docelowej liczbie pikseli, z całkowitą liczbą pikseli
+na moduł, więc kod jest ostry także przy skalowaniu ekranu 125% czy 150%.
+
 **Rozpoznawanie zawartości.** `Payload` sprawdza początek tekstu (`http(s)://`, `mailto:`, `tel:`,
 `WIFI:`). Format Wi-Fi jest rozbierany z obsługą znaków zabezpieczonych `\` (`\;`, `\:`, `\\`).
 
 ## Wydawanie nowej wersji
 
 Workflow [`release.yml`](.github/workflows/release.yml) w GitHub Actions uruchamia testy, buduje
-**uniwersalną** aplikację (Apple Silicon + Intel) i publikuje `FastQR-macOS.zip` w Releases:
+**uniwersalną** aplikację na Maca (Apple Silicon + Intel) oraz `.exe` na Windowsa i publikuje
+`FastQR-macOS.zip` i `FastQR-Windows.exe` w Releases:
 
 ```bash
 git tag v1.0.1
@@ -423,6 +524,8 @@ tylko buduje, bez publikowania.
 
 ## Odinstalowanie
 
+**macOS:**
+
 1. Menu w pasku menu → **Zakończ**.
 2. Usuń `FastQR.app` z folderu **Aplikacje**.
 3. Usuń ustawienia:
@@ -433,13 +536,19 @@ tylko buduje, bez publikowania.
 
 4. Opcjonalnie usuń aplikację z listy w **Prywatność i ochrona → Nagrywanie ekranu i dźwięku z systemu**.
 
+**Windows:**
+
+1. Ikona w zasobniku → **Zakończ** (jeśli był włączony autostart, najpierw wyłącz go w Ustawieniach).
+2. Usuń `FastQR-Windows.exe`.
+3. Usuń folder z ustawieniami: wpisz `%APPDATA%\FastQR` w pasku adresu Eksploratora i skasuj folder.
+
 ## Licencja
 
 [MIT](LICENSE): możesz używać, zmieniać i rozpowszechniać ten kod, jeśli zostawisz informację o autorze.
 
 Czcionki [Space Grotesk](https://github.com/floriankarsten/space-grotesk) i
 [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) są na licencji SIL Open Font License
-(pliki licencji w `FastQR/Resources/Fonts`).
+(pliki licencji w `FastQR/Resources/Fonts` i `windows/fastqr/assets/fonts`).
 
 ---
 
