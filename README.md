@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/icon.svg" width="128" height="128" alt="Ikona QR w sekundę">
+  <img src="assets/icon.svg" width="128" height="128" alt="Ikona FastQR">
 </p>
 
-<h1 align="center">QR w sekundę</h1>
+<h1 align="center">FastQR</h1>
 
 <p align="center">
   <b>Kody QR pod skrótem klawiszowym na macOS.</b><br>
@@ -10,12 +10,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SmileyyPK/QRwSekunde/releases/latest"><img src="https://img.shields.io/github/v/release/SmileyyPK/QRwSekunde?label=wydanie&color=ff2a3d" alt="Najnowsze wydanie"></a>
+  <a href="https://github.com/SmileyyPK/FastQR/releases/latest"><img src="https://img.shields.io/github/v/release/SmileyyPK/FastQR?label=wydanie&color=ff2a3d" alt="Najnowsze wydanie"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-111?logo=apple" alt="macOS 14+">
   <img src="https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white" alt="Swift">
   <img src="https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-uniwersalna-333" alt="Apple Silicon i Intel">
   <img src="https://img.shields.io/badge/internet-niepotrzebny-2ea043" alt="Działa offline">
+  <a href="https://github.com/SmileyyPK/FastQR/actions/workflows/tests.yml"><img src="https://github.com/SmileyyPK/FastQR/actions/workflows/tests.yml/badge.svg" alt="Testy"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-blue" alt="Licencja MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://smileyypk.github.io/"><b>smileyypk.github.io</b></a> · wszystkie moje aplikacje w jednym miejscu<br>
+  <sub>Dawniej „QR w sekundę”.</sub>
 </p>
 
 ---
@@ -82,15 +88,15 @@ z internetem i nie zbiera żadnych danych.
 
 ## 📥 Pobierz
 
-Gotowa aplikacja (bez instalowania Xcode) jest w [Releases](https://github.com/SmileyyPK/QRwSekunde/releases/latest)
+Gotowa aplikacja (bez instalowania Xcode) jest w [Releases](https://github.com/SmileyyPK/FastQR/releases/latest)
 i na stronie [smileyypk.github.io](https://smileyypk.github.io):
 
 | System | Plik |
 |---|---|
-| macOS 14 Sonoma lub nowszy (Apple Silicon i Intel) | [QRwSekunde-macOS.zip](https://github.com/SmileyyPK/QRwSekunde/releases/latest/download/QRwSekunde-macOS.zip) |
+| macOS 14 Sonoma lub nowszy (Apple Silicon i Intel) | [FastQR-macOS.zip](https://github.com/SmileyyPK/FastQR/releases/latest/download/FastQR-macOS.zip) |
 
-1. Pobierz i rozpakuj `QRwSekunde-macOS.zip`.
-2. Przeciągnij `QRwSekunde.app` do folderu **Aplikacje**.
+1. Pobierz i rozpakuj `FastQR-macOS.zip`.
+2. Przeciągnij `FastQR.app` do folderu **Aplikacje**.
 3. Uruchom aplikację (patrz niżej, co zrobić przy pierwszym uruchomieniu).
 
 ## Pierwsze uruchomienie
@@ -102,7 +108,7 @@ i na stronie [smileyypk.github.io](https://smileyypk.github.io):
    zobaczysz ikonę kodu QR.
 3. **Zgoda na nagrywanie ekranu** (tylko do skanowania). Przy pierwszym ⌃⌥S macOS zapyta o zgodę,
    a aplikacja pokaże przycisk **Otwórz Ustawienia**, który prowadzi prosto do właściwej listy:
-   **Prywatność i ochrona → Nagrywanie ekranu i dźwięku z systemu**. Włącz tam **QR w sekundę**,
+   **Prywatność i ochrona → Nagrywanie ekranu i dźwięku z systemu**. Włącz tam **FastQR**,
    a potem kliknij **Uruchom ponownie** w okienku aplikacji. macOS widzi nową zgodę dopiero po
    ponownym uruchomieniu.
 
@@ -237,7 +243,7 @@ Do linków warto używać krótkich adresów.
   możesz najwyżej skopiować.
 - 🔐 **Minimum uprawnień.** Bez Dostępności i bez Monitorowania wejścia. Zgoda na nagrywanie ekranu
   jest potrzebna tylko do skanowania.
-- 📂 **Ustawienia** są zapisane lokalnie w `UserDefaults` (`pl.smileyy.QRwSekunde`).
+- 📂 **Ustawienia** są zapisane lokalnie w `UserDefaults` (`pl.smileyy.FastQR`).
 
 ## Rozwiązywanie problemów
 
@@ -256,7 +262,7 @@ Do linków warto używać krótkich adresów.
 - macOS widzi nową zgodę dopiero po ponownym uruchomieniu aplikacji. Kliknij **Uruchom ponownie**.
 - Aplikacja jest podpisana lokalnie (ad hoc), więc po zainstalowaniu nowszej wersji macOS może jej
   nie rozpoznać. Wejdź w **Prywatność i ochrona → Nagrywanie ekranu i dźwięku z systemu**, usuń
-  **QR w sekundę** z listy (przycisk „−”), a potem włącz zgodę jeszcze raz.
+  **FastQR** z listy (przycisk „−”), a potem włącz zgodę jeszcze raz.
 </details>
 
 <details>
@@ -282,7 +288,7 @@ Przy pierwszym uruchomieniu wejdź w **Ustawienia systemowe → Prywatność i o
 **Otwórz mimo to**. Jeśli to nie pomaga, w Terminalu usuń znacznik kwarantanny:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/QRwSekunde.app
+xattr -dr com.apple.quarantine /Applications/FastQR.app
 ```
 </details>
 
@@ -309,26 +315,26 @@ zależności, bez konta deweloperskiego.
 **Jedno polecenie (zalecane):**
 
 ```bash
-git clone https://github.com/SmileyyPK/QRwSekunde.git
-cd QRwSekunde
+git clone https://github.com/SmileyyPK/FastQR.git
+cd FastQR
 ./scripts/install.sh
 ```
 
 Skrypt zbuduje wersję Release w folderze tymczasowym, zamknie działającą wersję, skopiuje
-`QRwSekunde.app` do **Aplikacji** (albo do `~/Applications`, gdy brak uprawnień) i ją uruchomi.
+`FastQR.app` do **Aplikacji** (albo do `~/Applications`, gdy brak uprawnień) i ją uruchomi.
 
-**W Xcode:** otwórz `QRwSekunde.xcodeproj`, wybierz schemat **QRwSekunde** i naciśnij **⌘R**.
+**W Xcode:** otwórz `FastQR.xcodeproj`, wybierz schemat **FastQR** i naciśnij **⌘R**.
 
 **Z terminala:**
 
 ```bash
-xcodebuild -project QRwSekunde.xcodeproj -scheme QRwSekunde -configuration Release build
+xcodebuild -project FastQR.xcodeproj -scheme FastQR -configuration Release build
 ```
 
 **Testy** (⌘U w Xcode albo):
 
 ```bash
-xcodebuild -project QRwSekunde.xcodeproj -scheme QRwSekunde -destination 'platform=macOS' test
+xcodebuild -project FastQR.xcodeproj -scheme FastQR -destination 'platform=macOS' test
 ```
 
 Testy sprawdzają:
@@ -348,15 +354,15 @@ Po dodaniu nowych plików: `xcodegen generate`.
 **Ikona** powstaje skryptem (PNG do aplikacji i SVG na stronę):
 
 ```bash
-swift scripts/make_icon.swift QRwSekunde/Assets.xcassets/AppIcon.appiconset assets/icon.svg
+swift scripts/make_icon.swift FastQR/Assets.xcassets/AppIcon.appiconset assets/icon.svg
 ```
 
 ## Jak to działa (architektura)
 
 ```
-QRwSekunde/
+FastQR/
 ├── App/
-│   ├── QRwSekundeApp.swift     // @main, MenuBarExtra (menu w pasku menu)
+│   ├── FastQRApp.swift     // @main, MenuBarExtra (menu w pasku menu)
 │   └── AppModel.swift          // obie akcje, Ustawienia, nagrywanie skrótów, powitanie, zgoda na ekran
 ├── QR/
 │   ├── QRGenerator.swift       // tekst → siatka modułów → ostry PNG z marginesem
@@ -405,7 +411,7 @@ na którym jest kursor.
 ## Wydawanie nowej wersji
 
 Workflow [`release.yml`](.github/workflows/release.yml) w GitHub Actions uruchamia testy, buduje
-**uniwersalną** aplikację (Apple Silicon + Intel) i publikuje `QRwSekunde-macOS.zip` w Releases:
+**uniwersalną** aplikację (Apple Silicon + Intel) i publikuje `FastQR-macOS.zip` w Releases:
 
 ```bash
 git tag v1.0.1
@@ -418,11 +424,11 @@ tylko buduje, bez publikowania.
 ## Odinstalowanie
 
 1. Menu w pasku menu → **Zakończ**.
-2. Usuń `QRwSekunde.app` z folderu **Aplikacje**.
+2. Usuń `FastQR.app` z folderu **Aplikacje**.
 3. Usuń ustawienia:
 
    ```bash
-   defaults delete pl.smileyy.QRwSekunde
+   defaults delete pl.smileyy.FastQR
    ```
 
 4. Opcjonalnie usuń aplikację z listy w **Prywatność i ochrona → Nagrywanie ekranu i dźwięku z systemu**.
@@ -433,7 +439,7 @@ tylko buduje, bez publikowania.
 
 Czcionki [Space Grotesk](https://github.com/floriankarsten/space-grotesk) i
 [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) są na licencji SIL Open Font License
-(pliki licencji w `QRwSekunde/Resources/Fonts`).
+(pliki licencji w `FastQR/Resources/Fonts`).
 
 ---
 
