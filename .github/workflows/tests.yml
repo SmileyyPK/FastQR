@@ -9,7 +9,8 @@ on:
 
 jobs:
   macos:
-    runs-on: macos-15
+    # Maszyny ARM (macos-15) bywają niedostępne – Intel z Xcode 26 jak w release.yml
+    runs-on: macos-15-intel
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
