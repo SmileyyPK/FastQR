@@ -12,11 +12,13 @@ from typing import Callable, Optional
 
 import customtkinter as ctk
 
-from . import scanner, winsys
+from . import APP_NAME, REPO, __version__, scanner, updates, winsys
 from .fonts import load_fonts
 from .panels import Action, GeneratorPanel, MessagePanel, Panel, ScanPanel
 from .settings import Settings
 from .tray import Tray
+
+UPDATE_EVERY_MS = 24 * 60 * 60 * 1000  # FastQR działa w zasobniku całymi dniami — sprawdzamy raz na dobę
 
 
 class FastQRApp:
@@ -34,6 +36,8 @@ class FastQRApp:
         self.shortcut_problems: dict[str, str] = {}
         self._tasks: "queue.Queue[Callable[[], None]]" = queue.Queue()
         self._scanning = False
+        self.update_release: Optional[updates.Release] = None
+        self._update_announced = ""
 
     # ---------- wątki ----------
 
@@ -191,6 +195,43 @@ class FastQRApp:
             "w których zmienisz skróty.",
             [Action("Gotowe", self.close_panel, primary=True), Action("Ustawienia", self.show_settings)])
 
+    # ---------- aktualizacje ----------
+
+    def update_menu_title(self) -> str:
+        if self.update_release:
+            return f"Pobierz nową wersję {self.update_release.version}…"
+        return "Sprawdź aktualizacje…"
+
+    def update_clicked(self) -> None:
+        if self.update_release:
+            self._open(self.update_release.download_url)
+        else:
+            self.check_updates(manual=True)
+
+    def check_updates(self, manual: bool = False) -> None:
+        updates.check_in_background(
+            REPO, APP_NAME, __version__,
+            lambda found, error: self.call_soon(lambda: self._update_checked(found, error, manual)))
+
+    def _update_checked(self, found: Optional[updates.Release], error: Optional[str], manual: bool) -> None:
+        if not manual:
+            self.root.after(UPDATE_EVERY_MS, self.check_updates)
+        if found:
+            self.update_release = found
+            self.tray.refresh()
+        if self.panel is not None and not manual:
+            return  # nie zasłaniamy kodu QR — nowa wersja i tak czeka w menu
+        if found and (manual or found.version != self._update_announced):
+            self._update_announced = found.version
+            self.message("Aktualizacja", f"Nowa wersja {found.version}",
+                         "Pobierz ją i zastąp obecny plik FastQR. Ustawienia i skróty zostaną.",
+                         [Action("Pobierz", lambda: self._open(found.download_url), primary=True),
+                          Action("Później", self.close_panel)])
+        elif manual:
+            self.message("Aktualizacja", "Nie udało się sprawdzić" if error else "Masz najnowszą wersję",
+                         error or f"FastQR {__version__} jest aktualny.",
+                         [Action("Gotowe", self.close_panel, primary=True)])
+
     # ---------- start / koniec ----------
 
     def run(self) -> None:
@@ -199,6 +240,8 @@ class FastQRApp:
             self.tray.start()
         self.root.after(40, self._pump)
         self.root.after(300, self._welcome)
+        if updates.auto_check_allowed():
+            self.root.after(5000, self.check_updates)
         try:
             self.root.mainloop()
         finally:

@@ -6,13 +6,16 @@ if os.environ.get("SMOKE_TEST"):  # CI: czy spakowany program ma wszystkie modu�
     import tkinter
 
     import customtkinter  # noqa: F401  (wczytuje motywy z plików danych)
+    import certifi
     import pystray  # noqa: F401
     import win32clipboard  # noqa: F401
 
-    from fastqr import __version__, qr
+    from fastqr import __version__, qr, updates  # noqa: F401
     from fastqr.fonts import FONT_DIR
     from fastqr.scanner import detect
 
+    if not os.path.exists(certifi.where()):
+        sys.exit("Brak certyfikatów certifi (sprawdzanie aktualizacji)")
     text = "https://github.com/SmileyyPK/FastQR"
     if detect(qr.image(qr.matrix(text, "M"), 8)) != [text]:
         sys.exit("Odczyt kodu QR nie działa")

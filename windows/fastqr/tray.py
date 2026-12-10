@@ -40,6 +40,7 @@ class Tray:
             pystray.MenuItem(lambda _i: self._label("Skanuj ekran", "scan"), lambda: soon(app.scan_screen)),
             pystray.Menu.SEPARATOR,
             pystray.MenuItem("Ustawienia…", lambda: soon(app.show_settings)),
+            pystray.MenuItem(lambda _i: app.update_menu_title(), lambda: soon(app.update_clicked)),
             pystray.Menu.SEPARATOR,
             pystray.MenuItem("Zakończ", lambda: soon(app.quit)),
         )

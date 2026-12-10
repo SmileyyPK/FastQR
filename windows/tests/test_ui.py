@@ -86,3 +86,19 @@ def test_settings_window(app):
     assert app.settings.shortcuts["scan"] is not None
     window.close()
     assert app.settings_window is None
+
+
+def test_update_check_shows_panel_and_menu(app, monkeypatch):
+    from fastqr import updates
+
+    found = updates.Release("9.0.0", "https://p", "https://d")
+    monkeypatch.setattr(updates, "check_in_background",
+                        lambda repo, name, current, on_result, **kw: on_result(found, None))
+    app.close_panel()
+    app.check_updates(manual=True)
+    while not app._tasks.empty():
+        app._tasks.get_nowait()()
+    pump(app)
+    assert isinstance(app.panel, MessagePanel)
+    assert app.update_menu_title() == "Pobierz nową wersję 9.0.0…"
+    app.close_panel()
