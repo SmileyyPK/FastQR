@@ -1,0 +1,24 @@
+name: tests
+
+# Testy jednostkowe FastQR przy każdym pushu i pull requeście.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wybór Xcode 26
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$X" ]; then sudo xcode-select -s "$X"; fi
+          xcodebuild -version
+      - name: Testy
+        run: |
+          xcodebuild -project FastQR.xcodeproj -scheme FastQR -destination 'platform=macOS' \
+            -derivedDataPath build-tests test -quiet
