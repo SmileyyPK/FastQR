@@ -21,6 +21,7 @@
 		67E6A6FF5D9E21D8F1BF31B7 /* HotKeyCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D9EDD3C010A90706AA166B5 /* HotKeyCenter.swift */; };
 		7951819CB9C4DE950121DA1C /* ScreenScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50D780194D41054AC4B33DCA /* ScreenScanner.swift */; };
 		7F3280CC6A9FFA622CF54F65 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3397DA4CE75929EFDE2D7692 /* Theme.swift */; };
+		838AB2FD5A886424AF1D9D7A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F44BDC5F2060757158B7B63B /* Assets.xcassets */; };
 		9269747964CD21650293F233 /* ShortcutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C700187E42B9D83FAEEFDF5 /* ShortcutTests.swift */; };
 		A431385FAAF3CA49B545815C /* SpaceGrotesk-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 57197B1DA1A18E8E43721627 /* SpaceGrotesk-Medium.ttf */; };
 		A7FD45F3127EB9CBB22C8502 /* OFL-JetBrainsMono.txt in Resources */ = {isa = PBXBuildFile; fileRef = AA039B9FD63C491283E5F437 /* OFL-JetBrainsMono.txt */; };
@@ -82,6 +83,7 @@
 		D6925C7C31CA56C53FBD9D4E /* JetBrainsMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "JetBrainsMono-Regular.ttf"; sourceTree = "<group>"; };
 		E920C8AF56589BD3713F33E7 /* JetBrainsMono-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "JetBrainsMono-Medium.ttf"; sourceTree = "<group>"; };
 		F038D371FCCC376FB55491F3 /* ThemeControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeControls.swift; sourceTree = "<group>"; };
+		F44BDC5F2060757158B7B63B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -188,6 +190,7 @@
 		C8788BF1425C2EC6E913274B /* QRwSekunde */ = {
 			isa = PBXGroup;
 			children = (
+				F44BDC5F2060757158B7B63B /* Assets.xcassets */,
 				36439958BEC91466CC04245A /* App */,
 				267837AF75636DCC1522BE32 /* Hotkeys */,
 				4F7F810E3DCBA462A4F1D600 /* Panels */,
@@ -294,6 +297,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				838AB2FD5A886424AF1D9D7A /* Assets.xcassets in Resources */,
 				3B2DF7422072741EEF2AFBA0 /* JetBrainsMono-Bold.ttf in Resources */,
 				D344FA79D96ABD435E551B54 /* JetBrainsMono-Medium.ttf in Resources */,
 				D1D157FAE55F14BADC73AB6C /* JetBrainsMono-Regular.ttf in Resources */,
