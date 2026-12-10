@@ -35,8 +35,8 @@
 | **⌃⌥Q** | **Ctrl+Alt+Q** | Tekst lub link ze schowka **od razu** staje się kodem QR w okienku na środku ekranu. Możesz go skopiować jako obrazek albo zapisać jako PNG. |
 | **⌃⌥S** | **Ctrl+Alt+W** | Aplikacja **szuka kodu QR na ekranie** i go odczytuje. Tekst trafia do schowka, a link otworzysz jednym kliknięciem. |
 
-Na Macu aplikacja mieszka w pasku menu, a na Windowsie w zasobniku obok zegara. Nie łączy się
-z internetem i nie zbiera żadnych danych. Obie wersje wyglądają i działają tak samo; różnice
+Na Macu aplikacja mieszka w pasku menu, a na Windowsie w zasobniku obok zegara. Kody tworzy
+i odczytuje bez internetu i nie zbiera żadnych danych. Obie wersje wyglądają i działają tak samo; różnice
 są opisane w sekcji [Wersja na Windows](#-wersja-na-windows).
 
 ## Spis treści
@@ -88,6 +88,8 @@ są opisane w sekcji [Wersja na Windows](#-wersja-na-windows).
 - 🪟 **Okienko jak Spotlight.** Nie zabiera fokusu aplikacji, w której pracujesz. Esc albo klik obok je zamyka.
 - 🎛️ **Własne skróty**, nagrywane jednym naciśnięciem.
 - 🚀 **Uruchamianie przy logowaniu** jednym przełącznikiem.
+- 🔔 **Powiadomienie o aktualizacji.** Przy starcie i raz na dobę sprawdza na GitHubie, czy jest nowa wersja,
+  i pokazuje okienko z przyciskiem **Pobierz**. Ręcznie: **Sprawdź aktualizacje…** w menu.
 - 🌑 **Czarno-czerwony wygląd** jak na stronie [smileyypk.github.io](https://smileyypk.github.io).
 
 ## 📥 Pobierz
@@ -225,6 +227,7 @@ Kliknij ikonę kodu QR przy zegarze:
 | **Kod QR z wpisanego tekstu…** | puste okienko, w którym wpisujesz tekst |
 | **Skanuj kod QR z ekranu** | to samo co ⌃⌥S |
 | **Ustawienia…** | okno ustawień (⌘, gdy menu jest otwarte) |
+| **Sprawdź aktualizacje…** | pyta GitHuba o nową wersję; gdy jest, pozycja zmienia się w **Pobierz nową wersję** |
 | **Zakończ** | zamyka aplikację |
 
 ## Skróty klawiszowe
@@ -282,7 +285,9 @@ Do linków warto używać krótkich adresów.
 
 ## Prywatność i bezpieczeństwo
 
-- 🌐 **Zero połączeń sieciowych.** Aplikacja działa całkowicie offline.
+- 🌐 **Jedyne połączenie: sprawdzenie aktualizacji.** Jedno zapytanie do `api.github.com` o najnowsze
+  wydanie, bez żadnych Twoich danych. Tworzenie i skanowanie kodów działa całkowicie offline.
+  Automatyczne sprawdzanie wyłączysz zmienną środowiskową `SMILEYY_NO_UPDATE_CHECK=1`.
 - 📸 **Zrzut ekranu tylko w pamięci.** Powstaje na chwilę szukania kodu, nie jest zapisywany na dysku
   ani nigdzie wysyłany. Okienka samej aplikacji i kursor są pomijane.
 - 🔗 **Nic nie otwiera się samo.** Link z kodu otwiera się wyłącznie po kliknięciu przycisku, i tylko
@@ -455,7 +460,7 @@ FastQR/
 │   ├── SettingsStore.swift     // ustawienia w UserDefaults
 │   ├── SettingsView.swift      // okno Ustawień
 │   └── ShortcutRecorder.swift  // pole do nagrania skrótu
-├── Support/                    // motyw czarno-czerwony i kontrolki w stylu strony
+├── Support/                    // motyw, kontrolki w stylu strony, UpdateChecker (aktualizacje z GitHuba)
 └── Resources/Fonts/            // Space Grotesk i JetBrains Mono (OFL)
 ```
 
