@@ -10,8 +10,10 @@
 		00466C736ECD8E4D9109410C /* Clipboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FFDEF3D25B1B67178214314 /* Clipboard.swift */; };
 		040730BB33B222975583684C /* PanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F6646648FFB58AAD9659340 /* PanelController.swift */; };
 		2B15DEA4B84DCAD4430A3AB3 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95666817CDCC247ECFBB0DAA /* AppModel.swift */; };
+		34CB60DA6978B4A285FC3220 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA075A31ECCC6C16B0C1E7E0 /* SettingsView.swift */; };
 		3B2DF7422072741EEF2AFBA0 /* JetBrainsMono-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0F7833A68D0B9079AECC5395 /* JetBrainsMono-Bold.ttf */; };
 		47960F4ABD7223A078DF32EF /* QRGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D480B010B00055E0256D6E5C /* QRGeneratorTests.swift */; };
+		4BE3D05E9A6B474178764DF8 /* ShortcutRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69E46179F81E33FBCDD5C814 /* ShortcutRecorder.swift */; };
 		4C03D3BA09CAD58EDB93E980 /* QRwSekundeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C767E5940500F2C72B0EA1F /* QRwSekundeApp.swift */; };
 		5459BF7A7DFC6A5FA1AD2EF5 /* ClipboardTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14A56B816E004D78D6B9FDEE /* ClipboardTests.swift */; };
 		54CF69A5CF9FCE754C95E3C1 /* SpaceGrotesk-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 14604777974CC7269DB8EB71 /* SpaceGrotesk-Regular.ttf */; };
@@ -62,6 +64,7 @@
 		535265A956B27DE2527F12C0 /* QRGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRGenerator.swift; sourceTree = "<group>"; };
 		57197B1DA1A18E8E43721627 /* SpaceGrotesk-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Medium.ttf"; sourceTree = "<group>"; };
 		5C700187E42B9D83FAEEFDF5 /* ShortcutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutTests.swift; sourceTree = "<group>"; };
+		69E46179F81E33FBCDD5C814 /* ShortcutRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutRecorder.swift; sourceTree = "<group>"; };
 		7F6646648FFB58AAD9659340 /* PanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelController.swift; sourceTree = "<group>"; };
 		880680AB2EAC1E6A5D5E6EFA /* PayloadTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PayloadTests.swift; sourceTree = "<group>"; };
 		92A36061FC22E67CEB9FBF4E /* Payload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Payload.swift; sourceTree = "<group>"; };
@@ -70,6 +73,7 @@
 		AA039B9FD63C491283E5F437 /* OFL-JetBrainsMono.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-JetBrainsMono.txt"; sourceTree = "<group>"; };
 		B5B74F50C1D4E3CC9BF06C96 /* GeneratorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneratorView.swift; sourceTree = "<group>"; };
 		B8CB7C8695E8D4986A29A30B /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
+		BA075A31ECCC6C16B0C1E7E0 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		C0A3790B7B969EA7883AC000 /* QRDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRDetector.swift; sourceTree = "<group>"; };
 		D07A6B847737AA6FDD406FC2 /* QRwSekunde.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QRwSekunde.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D29CE4A6E3E3388E071C5F3E /* QRwSekundeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = QRwSekundeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -85,6 +89,8 @@
 			isa = PBXGroup;
 			children = (
 				B8CB7C8695E8D4986A29A30B /* SettingsStore.swift */,
+				BA075A31ECCC6C16B0C1E7E0 /* SettingsView.swift */,
+				69E46179F81E33FBCDD5C814 /* ShortcutRecorder.swift */,
 			);
 			path = Settings;
 			sourceTree = "<group>";
@@ -318,7 +324,9 @@
 				B2694903C06DD638B8FA3373 /* ScanResultView.swift in Sources */,
 				7951819CB9C4DE950121DA1C /* ScreenScanner.swift in Sources */,
 				E0413690FF9FCE48240BFCFB /* SettingsStore.swift in Sources */,
+				34CB60DA6978B4A285FC3220 /* SettingsView.swift in Sources */,
 				F431DD230CE053EB710633D2 /* Shortcut.swift in Sources */,
+				4BE3D05E9A6B474178764DF8 /* ShortcutRecorder.swift in Sources */,
 				7F3280CC6A9FFA622CF54F65 /* Theme.swift in Sources */,
 				B201DE386512785AE9D0F9A6 /* ThemeControls.swift in Sources */,
 			);

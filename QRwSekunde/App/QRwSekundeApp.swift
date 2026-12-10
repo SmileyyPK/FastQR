@@ -41,6 +41,9 @@ private struct MenuContent: View {
         Button(HotKeyCenter.Action.scan.title) { model.scanScreen() }
             .keyboardShortcut(model.settings.scanShortcut?.menuShortcut)
         Divider()
+        Button("Ustawienia…") { model.showSettings() }
+            .keyboardShortcut(",")
+        Divider()
         Button("Zakończ") { NSApp.terminate(nil) }
             .keyboardShortcut("q")
     }

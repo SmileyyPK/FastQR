@@ -17,6 +17,8 @@ final class AppModel {
     /// Trwa skanowanie — kolejne naciśnięcia skrótu są w tym czasie pomijane.
     private var isScanning = false
 
+    @ObservationIgnored private var settingsWindow: NSWindow?
+
     func start() {
         hotkeys.onAction = { [weak self] action in
             switch action {
@@ -25,6 +27,46 @@ final class AppModel {
             }
         }
         applyShortcuts()
+        showWelcomeOnFirstLaunch()
+    }
+
+    // MARK: - Okna
+
+    func showSettings() {
+        panels.close()
+        if settingsWindow == nil {
+            let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(model: self)))
+            window.title = "Ustawienia"
+            window.styleMask = [.titled, .closable, .miniaturizable]
+            window.isReleasedWhenClosed = false
+            window.center()
+            settingsWindow = window
+        }
+        NSApp.activate()
+        settingsWindow?.makeKeyAndOrderFront(nil)
+    }
+
+    /// Za pierwszym razem: krótko, gdzie jest aplikacja i jakie ma skróty.
+    private func showWelcomeOnFirstLaunch() {
+        let key = "welcomeShown"
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+        UserDefaults.standard.set(true, forKey: key)
+
+        let generate = settings.generateShortcut?.displayString ?? "—"
+        let scan = settings.scanShortcut?.displayString ?? "—"
+        showMessage(
+            header: "Witaj",
+            title: "QR w sekundę działa w pasku menu",
+            message: """
+            \(generate) zamienia tekst lub link ze schowka w kod QR.
+            \(scan) szuka kodu QR na ekranie i odczytuje go.
+
+            Ikona kodu QR w pasku menu ma te same akcje i Ustawienia, w których zmienisz skróty.
+            """,
+            actions: [
+                .init(title: "Gotowe", primary: true) { [weak self] in self?.panels.close() },
+                .init(title: "Ustawienia") { [weak self] in self?.showSettings() },
+            ])
     }
 
     // MARK: - Skróty
