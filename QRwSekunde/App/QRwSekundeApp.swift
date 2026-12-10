@@ -13,7 +13,7 @@ struct QRwSekundeApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            MenuContent()
+            MenuContent(model: AppModel.shared)
         } label: {
             Image(systemName: "qrcode")
         }
@@ -21,13 +21,20 @@ struct QRwSekundeApp: App {
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    func applicationDidFinishLaunching(_ notification: Notification) {}
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        AppModel.shared.start()
+    }
 }
 
 /// Zawartość menu w pasku menu.
 private struct MenuContent: View {
+    let model: AppModel
+
     var body: some View {
         Text("QR w sekundę \(Theme.versionLabel)")
+        Divider()
+        Button("Kod QR ze schowka") { model.generateFromClipboard() }
+        Button("Kod QR z wpisanego tekstu…") { model.generateFromTyping() }
         Divider()
         Button("Zakończ") { NSApp.terminate(nil) }
             .keyboardShortcut("q")
