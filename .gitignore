@@ -4,3 +4,12 @@ DerivedData/
 xcuserdata/
 .DS_Store
 build-tests/
+
+# Wersja na Windows (Python)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+windows/dist/
+windows/build/
+windows/fastqr/_build_version.py
