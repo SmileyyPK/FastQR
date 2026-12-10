@@ -35,6 +35,7 @@ private struct MenuContent: View {
         Divider()
         Button("Kod QR ze schowka") { model.generateFromClipboard() }
         Button("Kod QR z wpisanego tekstu…") { model.generateFromTyping() }
+        Button("Skanuj kod QR z ekranu") { model.scanScreen() }
         Divider()
         Button("Zakończ") { NSApp.terminate(nil) }
             .keyboardShortcut("q")

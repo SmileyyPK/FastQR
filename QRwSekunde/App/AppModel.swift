@@ -10,6 +10,9 @@ final class AppModel {
     let settings = SettingsStore()
     let panels = PanelController()
 
+    /// Trwa skanowanie — kolejne naciśnięcia skrótu są w tym czasie pomijane.
+    private var isScanning = false
+
     func start() {}
 
     // MARK: - Kod QR ze schowka
@@ -56,6 +59,88 @@ final class AppModel {
                 }
                 done()
             }
+        }
+    }
+
+    // MARK: - Skanowanie ekranu
+
+    /// Robi zrzut ekranu (tylko w pamięci) i pokazuje znalezione kody QR.
+    func scanScreen() {
+        guard !isScanning else { return }
+        panels.close()
+
+        guard ScreenScanner.hasPermission else {
+            // Pierwszy raz: systemowe pytanie o zgodę. Później: od razu nasz panel z instrukcją.
+            ScreenScanner.requestPermission()
+            showPermissionHelp()
+            return
+        }
+
+        isScanning = true
+        Task {
+            defer { isScanning = false }
+            do {
+                let codes = try await ScreenScanner.scan()
+                let autoCopy = settings.copyScanResult && codes.count == 1
+                if autoCopy { Clipboard.copy(codes[0]) }
+                panels.show(ScanResultView(codes: codes, autoCopied: autoCopy,
+                                           open: { [weak self] url in self?.open(url) },
+                                           rescan: { [weak self] in self?.scanScreen() },
+                                           close: { [weak self] in self?.panels.close() }))
+            } catch ScreenScanner.Failure.noPermission {
+                showPermissionHelp()
+            } catch {
+                showMessage(header: "Skanowanie ekranu",
+                            title: "Nie udało się zrobić zrzutu ekranu.",
+                            message: "\(error.localizedDescription)\n\nJeśli zgoda na nagrywanie ekranu została włączona przed chwilą, uruchom aplikację ponownie.",
+                            actions: [.init(title: "Uruchom ponownie", primary: true) { [weak self] in self?.relaunch() }])
+            }
+        }
+    }
+
+    private func open(_ url: URL) {
+        panels.close()
+        NSWorkspace.shared.open(url)
+    }
+
+    private func showPermissionHelp() {
+        showMessage(
+            header: "Skanowanie ekranu",
+            title: "Potrzebna zgoda na nagrywanie ekranu",
+            message: """
+            Żeby znaleźć kod, aplikacja robi zrzut ekranu tylko w pamięci. Nic nie jest zapisywane ani wysyłane.
+
+            Włącz „QR w sekundę” w Ustawieniach systemowych → Prywatność i ochrona → Nagrywanie ekranu i dźwięku z systemu, a potem uruchom aplikację ponownie.
+            """,
+            actions: [
+                .init(title: "Otwórz Ustawienia", primary: true) { [weak self] in self?.openScreenRecordingSettings() },
+                .init(title: "Uruchom ponownie") { [weak self] in self?.relaunch() },
+            ])
+    }
+
+    private func showMessage(header: String, title: String, message: String, actions: [MessageView.Action]) {
+        panels.show(MessageView(header: header, title: title, message: message, actions: actions,
+                                close: { [weak self] in self?.panels.close() }))
+    }
+
+    func openScreenRecordingSettings() {
+        panels.close()
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+
+    /// Zamyka aplikację i otwiera ją od nowa (system widzi nową zgodę dopiero po ponownym uruchomieniu).
+    func relaunch() {
+        let path = Bundle.main.bundleURL.path
+        let task = Process()
+        task.executableURL = URL(fileURLWithPath: "/bin/sh")
+        task.arguments = ["-c", "sleep 1; /usr/bin/open \"$0\"", path]
+        do {
+            try task.run()
+            NSApp.terminate(nil)
+        } catch {
+            NSSound.beep()
         }
     }
 }
