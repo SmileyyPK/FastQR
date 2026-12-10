@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 /// Pływające okienko jak Spotlight: pojawia się na środku ekranu z kursorem, przyjmuje klawiaturę,
-/// ale nie aktywuje aplikacji, więc po zamknięciu wracasz od razu do tego, co robiłeś.
+/// ale nie aktywuje aplikacji, więc po zamknięciu fokus od razu wraca do poprzedniej aplikacji.
 final class FloatingPanel: NSPanel {
     /// Wywoływane, gdy panel traci klawiaturę (np. klik w inne okno).
     var onResignKey: (() -> Void)?
@@ -84,6 +84,11 @@ final class PanelController {
         panel.onResignKey = nil
         panel.orderOut(nil)
         panel.close()
+        // Po „Zapisz PNG…” aplikacja jest aktywna. Gdy nie ma innych okien (np. Ustawień),
+        // oddajemy fokus poprzedniej aplikacji.
+        if NSApp.isActive && !NSApp.windows.contains(where: { $0.isVisible && $0.styleMask.contains(.titled) }) {
+            NSApp.hide(nil)
+        }
     }
 
     /// Na czas `work` panel nie zamyka się po utracie klawiatury. `work` woła `done` po zakończeniu.

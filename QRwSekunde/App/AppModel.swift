@@ -40,6 +40,10 @@ final class AppModel {
             window.styleMask = [.titled, .closable, .miniaturizable]
             window.isReleasedWhenClosed = false
             window.center()
+            NotificationCenter.default.addObserver(forName: NSWindow.willCloseNotification, object: window,
+                                                   queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.stopRecording() }
+            }
             settingsWindow = window
         }
         NSApp.activate()
@@ -87,20 +91,68 @@ final class AppModel {
         shortcutProblems = problems
     }
 
-    /// Na czas nagrywania nowego skrótu stare nie działają (inaczej nie dałoby się ich nagrać ponownie).
-    func pauseShortcuts() {
-        hotkeys.unregisterAll()
-    }
-
-    /// Zapisuje nowy skrót. Zwraca opis problemu, gdy ten sam skrót ma już druga akcja.
-    func setShortcut(_ shortcut: Shortcut?, for action: HotKeyCenter.Action) -> String? {
+    /// Zapisuje nowy skrót (`nil` — wyłącza go). Gdy ten sam skrót ma już druga akcja, nic nie zmienia
+    /// i zostawia podpowiedź w `shortcutHints`.
+    func setShortcut(_ shortcut: Shortcut?, for action: HotKeyCenter.Action) {
+        shortcutHints[action] = nil
         if let shortcut,
            let other = HotKeyCenter.Action.allCases.first(where: { $0 != action && settings.shortcut(for: $0) == shortcut }) {
-            applyShortcuts()
-            return "\(shortcut.displayString) jest już ustawiony dla „\(other.title)”."
+            shortcutHints[action] = "\(shortcut.displayString) jest już ustawiony dla „\(other.title)”."
+        } else {
+            settings.setShortcut(shortcut, for: action)
         }
-        settings.setShortcut(shortcut, for: action)
+        if recordingAction == nil { applyShortcuts() }
+    }
+
+    // MARK: - Nagrywanie skrótu
+
+    /// Akcja, dla której właśnie nagrywamy skrót (tylko jedna naraz).
+    private(set) var recordingAction: HotKeyCenter.Action?
+    /// Podpowiedzi pod polem skrótu (np. „za mało klawiszy specjalnych”).
+    private(set) var shortcutHints: [HotKeyCenter.Action: String] = [:]
+    @ObservationIgnored private var recordingMonitor: Any?
+
+    /// Następne naciśnięcie klawisza w oknie Ustawień staje się skrótem. Na ten czas stare skróty
+    /// nie działają (inaczej nie dałoby się nagrać ponownie tego samego).
+    func startRecording(_ action: HotKeyCenter.Action) {
+        stopRecording()
+        shortcutHints[action] = nil
+        recordingAction = action
+        hotkeys.unregisterAll()
+        recordingMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            self?.handleRecording(event) ?? event
+        }
+    }
+
+    func stopRecording() {
+        if let recordingMonitor { NSEvent.removeMonitor(recordingMonitor) }
+        recordingMonitor = nil
+        guard recordingAction != nil else { return }
+        recordingAction = nil
         applyShortcuts()
+    }
+
+    private func handleRecording(_ event: NSEvent) -> NSEvent? {
+        // Klawisze z innych okien (np. panelu z kodem) przerywają nagrywanie i działają normalnie.
+        guard let action = recordingAction, let window = settingsWindow, event.window === window else {
+            stopRecording()
+            return event
+        }
+        let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+            .subtracting([.capsLock, .numericPad, .function])
+        if event.keyCode == 53 && flags.isEmpty {   // Esc
+            stopRecording()
+            return nil
+        }
+        switch Shortcut.from(event: event) {
+        case .success(let shortcut):
+            setShortcut(shortcut, for: action)
+            stopRecording()
+        case .failure(.needsModifiers):
+            shortcutHints[action] = "Użyj co najmniej dwóch klawiszy specjalnych, np. ⌃⌥ albo ⇧⌘. Klawisze F1–F20 mogą być same."
+        case .failure(.onlyModifier):
+            break
+        }
         return nil
     }
 

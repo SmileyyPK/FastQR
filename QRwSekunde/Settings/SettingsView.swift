@@ -32,8 +32,12 @@ struct SettingsView: View {
                             CardNote(text: "Skróty działają w każdej aplikacji. Kliknij pole i naciśnij nową kombinację.")
                             Spacer(minLength: 12)
                             Button("Domyślne") {
-                                _ = model.setShortcut(.generateDefault, for: .generate)
-                                _ = model.setShortcut(.scanDefault, for: .scan)
+                                model.stopRecording()
+                                // Najpierw zwalniamy oba, żeby zamiana miejscami nie trafiła na „już ustawiony”.
+                                model.setShortcut(nil, for: .generate)
+                                model.setShortcut(nil, for: .scan)
+                                model.setShortcut(.generateDefault, for: .generate)
+                                model.setShortcut(.scanDefault, for: .scan)
                             }
                             .buttonStyle(.ghost(compact: true))
                         }
