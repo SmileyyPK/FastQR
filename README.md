@@ -71,7 +71,7 @@ uruchom aplikację ponownie (przycisk **Uruchom ponownie** w okienku).
 Zrzut ekranu powstaje tylko w pamięci, na chwilę szukania kodu. Nie jest nigdzie zapisywany
 ani wysyłany. Tworzenie kodów ze schowka żadnej zgody nie wymaga.
 
-Po aktualizacji aplikacji do nowej wersji macOS może poprosić o zgodę jeszcze raz, bo aplikacja jest
+Po zainstalowaniu nowszej wersji aplikacji, macOS może poprosić o zgodę jeszcze raz, bo aplikacja jest
 podpisana lokalnie (ad hoc). Wtedy wyłącz i włącz ją ponownie na liście w Ustawieniach.
 
 ## Obsługa
@@ -135,7 +135,7 @@ Dostępności ani Monitorowania wejścia. Podczas nagrywania nowego skrótu star
 wyłączone, żeby dało się nagrać ten sam skrót ponownie.
 
 **Okienka.** `NSPanel` z `.nonactivatingPanel`, jak Spotlight: przyjmuje klawiaturę, ale nie
-aktywuje aplikacji, więc po zamknięciu od razu wracasz do tego, co robiłeś.
+aktywuje aplikacji, więc po zamknięciu fokus od razu wraca do poprzedniej aplikacji.
 
 **Testy.** Generator (oczka w rogach, pojemność dla każdej korekcji, margines), skaner
 (kod zrobiony generatorem odczytany przez Vision, także polskie znaki, mały kod na ekranie
