@@ -47,7 +47,7 @@ struct GeneratorView: View {
 
     var body: some View {
         PanelChrome {
-            PanelHeader(title: "Kod QR", close: close)
+            PanelHeader(title: L10n.t("generator.header"), close: close)
 
             codeTile
                 .frame(maxWidth: .infinity)
@@ -59,7 +59,7 @@ struct GeneratorView: View {
                         .foregroundStyle(Theme.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                TextField("Tekst lub link", text: $state.text, prompt: Text("Wpisz tekst lub link…"), axis: .vertical)
+                TextField(L10n.t("generator.fieldLabel"), text: $state.text, prompt: Text(L10n.t("generator.placeholder")), axis: .vertical)
                     .textFieldStyle(.plain)
                     .labelsHidden()
                     .lineLimit(1...4)
@@ -77,10 +77,10 @@ struct GeneratorView: View {
             }
 
             HStack(spacing: 10) {
-                Button(copied ? "Skopiowano ✓" : "Kopiuj obraz") { copyImage() }
+                Button(copied ? L10n.t("common.copied") : L10n.t("generator.copyImage")) { copyImage() }
                     .buttonStyle(.primary)
                     .disabled(state.image == nil)
-                Button("Zapisz PNG…") {
+                Button(L10n.t("generator.savePNG")) {
                     if let png = state.pngData { save(png) }
                 }
                 .buttonStyle(.ghost)
@@ -107,8 +107,8 @@ struct GeneratorView: View {
                     .aspectRatio(1, contentMode: .fit)
                     .padding(6)
                     .onDrag { dragProvider() }
-                    .help("Przeciągnij kod do innej aplikacji albo do Findera")
-                    .accessibilityLabel("Kod QR")
+                    .help(L10n.t("generator.dragHelp"))
+                    .accessibilityLabel(L10n.t("generator.codeAccessibility"))
             } else {
                 Image(systemName: "qrcode")
                     .font(.system(size: 64, weight: .light))
@@ -122,13 +122,14 @@ struct GeneratorView: View {
         Group {
             switch state.failure {
             case .tooLong(let bytes, let limit):
-                Text("Za długi tekst: \(bytes) z \(limit) bajtów. Skróć go albo wybierz niższą korekcję w Ustawieniach.")
+                Text(L10n.t("generator.tooLong", ["size": bytes, "limit": limit]))
                     .foregroundStyle(Theme.errorText)
             case .empty:
-                Text("Wpisz tekst albo link, a kod pojawi się od razu.")
+                Text(L10n.t("generator.empty"))
                     .foregroundStyle(Theme.dim)
             case nil:
-                Text("\(Payload.classify(state.text).label) · \(characterCount) · korekcja \(state.correction.rawValue)")
+                Text(L10n.t("generator.status", ["kind": Payload.classify(state.text).label, "count": characterCount,
+                                                  "level": state.correction.rawValue]))
                     .foregroundStyle(Theme.dim)
             }
         }
@@ -137,16 +138,8 @@ struct GeneratorView: View {
     }
 
     private var characterCount: String {
-        let count = state.text.count
-        let word: String
-        if count == 1 {
-            word = "znak"
-        } else if (2...4).contains(count % 10) && !(12...14).contains(count % 100) {
-            word = "znaki"
-        } else {
-            word = "znaków"
-        }
-        return "\(count) \(word)"
+        L10n.plural(state.text.count, one: "generator.charsOne", few: "generator.charsFew",
+                    many: "generator.charsMany")
     }
 
     // MARK: - Akcje
@@ -166,7 +159,7 @@ struct GeneratorView: View {
         guard let png = state.pngData else { return NSItemProvider() }
         let folder = FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
-        let file = folder.appendingPathComponent("kod-qr.png")
+        let file = folder.appendingPathComponent(L10n.t("save.fileName"))
         do {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             try png.write(to: file)

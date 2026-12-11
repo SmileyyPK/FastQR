@@ -12,11 +12,11 @@ enum UpdateError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .offline: "Brak połączenia z GitHubem. Sprawdź internet."
-        case .noRelease: "Na GitHubie nie ma jeszcze żadnego wydania."
-        case .rateLimited: "GitHub chwilowo ograniczył liczbę zapytań. Spróbuj później."
-        case .http(let code): "GitHub odpowiedział błędem \(code)."
-        case .invalid: "GitHub zwrócił wydanie bez numeru wersji."
+        case .offline: L10n.t("update.errOffline")
+        case .noRelease: L10n.t("update.errNoRelease")
+        case .rateLimited: L10n.t("update.errRateLimited")
+        case .http(let code): L10n.t("update.errHTTP", ["code": code])
+        case .invalid: L10n.t("update.errInvalid")
         }
     }
 }

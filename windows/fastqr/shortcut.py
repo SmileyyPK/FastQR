@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional, Union
 
+from .i18n import t
+
 MOD_ALT, MOD_CONTROL, MOD_SHIFT, MOD_WIN = 0x0001, 0x0002, 0x0004, 0x0008
 
 # Klawisze, które same są modyfikatorami (Shift, Ctrl, Alt, Win, Caps Lock).
@@ -13,7 +15,7 @@ MODIFIER_VKS = {0x10, 0x11, 0x12, 0x14, 0x5B, 0x5C, 0xA0, 0xA1, 0xA2, 0xA3, 0xA4
 FUNCTION_KEYS = {0x70 + i: f"F{i + 1}" for i in range(24)}  # F1–F24
 
 SPECIAL_KEYS = {
-    0x20: "Spacja", 0x0D: "Enter", 0x09: "Tab", 0x08: "Backspace", 0x2E: "Delete", 0x2D: "Insert",
+    0x0D: "Enter", 0x09: "Tab", 0x08: "Backspace", 0x2E: "Delete", 0x2D: "Insert",
     0x25: "←", 0x27: "→", 0x26: "↑", 0x28: "↓", 0x24: "Home", 0x23: "End", 0x21: "PgUp", 0x22: "PgDn",
     0xC0: "`", 0xBD: "-", 0xBB: "=", 0xDB: "[", 0xDD: "]", 0xDC: "\\", 0xBA: ";", 0xDE: "'",
     0xBC: ",", 0xBE: ".", 0xBF: "/",
@@ -66,6 +68,8 @@ SCAN_DEFAULT = Shortcut(MOD_CONTROL | MOD_ALT, ord("W"))
 
 
 def key_name(vk: int) -> str:
+    if vk == 0x20:
+        return t("key.space")
     if vk in FUNCTION_KEYS:
         return FUNCTION_KEYS[vk]
     if vk in SPECIAL_KEYS:
@@ -77,13 +81,25 @@ def key_name(vk: int) -> str:
     return f"#{vk}"
 
 
-class RecordingProblem(str):
-    """Powód, dla którego naciśnięcie nie może być skrótem (tekst do pokazania pod polem)."""
+class RecordingProblem:
+    """Powód, dla którego naciśnięcie nie może być skrótem. str() daje tekst pod polem w bieżącym języku."""
+
+    def __init__(self, key: str = "", **kwargs: object) -> None:
+        self.key = key
+        self.kwargs = kwargs
+
+    def __str__(self) -> str:
+        return t(self.key, **self.kwargs) if self.key else ""
+
+    def __bool__(self) -> bool:
+        return bool(self.key)
+
+    def __contains__(self, text: str) -> bool:
+        return text in str(self)
 
 
-ONLY_MODIFIER = RecordingProblem("")
-NEEDS_MODIFIERS = RecordingProblem(
-    "Użyj co najmniej dwóch klawiszy specjalnych, np. Ctrl+Alt albo Ctrl+Shift. Klawisze F1–F24 mogą być same.")
+ONLY_MODIFIER = RecordingProblem()
+NEEDS_MODIFIERS = RecordingProblem("shortcut.needs_modifiers")
 
 
 def from_keypress(vk: int, mods: int) -> Union[Shortcut, RecordingProblem]:
@@ -98,7 +114,5 @@ def from_keypress(vk: int, mods: int) -> Union[Shortcut, RecordingProblem]:
     altgr = mods & MOD_CONTROL and mods & MOD_ALT and not mods & MOD_WIN
     if altgr and vk in POLISH_ALTGR:
         shortcut = Shortcut(mods, vk)
-        return RecordingProblem(
-            f"{shortcut.label} to na polskiej klawiaturze „{POLISH_ALTGR[vk]}”. "
-            "Wybierz inną literę albo dodaj klawisz Win.")
+        return RecordingProblem("shortcut.altgr", shortcut=shortcut.label, char=POLISH_ALTGR[vk])
     return Shortcut(mods, vk)

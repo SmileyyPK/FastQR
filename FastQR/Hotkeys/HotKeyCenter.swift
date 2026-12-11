@@ -11,8 +11,8 @@ final class HotKeyCenter {
 
         var title: String {
             switch self {
-            case .generate: "Kod QR ze schowka"
-            case .scan: "Skanuj kod QR z ekranu"
+            case .generate: L10n.t("action.generate")
+            case .scan: L10n.t("action.scan")
             }
         }
     }

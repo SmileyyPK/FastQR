@@ -26,12 +26,9 @@ struct ScanResultView: View {
     }
 
     private var title: String {
-        switch codes.count {
-        case 0: "Skanowanie ekranu"
-        case 1: "Znaleziono kod QR"
-        case 2...4: "Znaleziono \(codes.count) kody QR"
-        default: "Znaleziono \(codes.count) kodów QR"
-        }
+        codes.isEmpty
+            ? L10n.t("scan.header")
+            : L10n.plural(codes.count, one: "scan.foundOne", few: "scan.foundFew", many: "scan.foundMany")
     }
 
     private var list: some View {
@@ -44,14 +41,14 @@ struct ScanResultView: View {
 
     private var notFound: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Nie widzę kodu QR na ekranie.")
+            Text(L10n.t("scan.notFoundTitle"))
                 .font(Theme.sans(17, .bold))
                 .foregroundStyle(Theme.text)
-            Text("Sprawdź, czy kod jest cały widoczny i niczym nie zasłonięty. Jeśli jest bardzo mały, powiększ go (⌘+) i spróbuj jeszcze raz.")
+            Text(L10n.t("scan.notFoundText"))
                 .font(Theme.sans(13))
                 .foregroundStyle(Theme.muted)
                 .fixedSize(horizontal: false, vertical: true)
-            Button("Skanuj ponownie", action: rescan)
+            Button(L10n.t("scan.again"), action: rescan)
                 .buttonStyle(.primary)
         }
     }
@@ -74,7 +71,7 @@ private struct CodeCard: View {
                 MonoLabel(text: payload.label, color: Theme.red)
                 Spacer()
                 if copiedText {
-                    MonoLabel(text: "Skopiowano do schowka ✓", color: Theme.muted)
+                    MonoLabel(text: L10n.t("scan.copiedToClipboard"), color: Theme.muted)
                 }
             }
 
@@ -95,7 +92,7 @@ private struct CodeCard: View {
                         .buttonStyle(.primary)
                 }
                 if case .wifi(let wifi) = payload, let password = wifi.password {
-                    Button(copiedPassword ? "Skopiowano ✓" : "Kopiuj hasło") {
+                    Button(copiedPassword ? L10n.t("common.copied") : L10n.t("scan.copyPassword")) {
                         Clipboard.copy(password)
                         flash($copiedPassword)
                         copiedText = false
@@ -120,26 +117,26 @@ private struct CodeCard: View {
 
     private var openTitle: String {
         switch payload {
-        case .email: "Napisz e-mail"
-        case .phone: "Zadzwoń"
-        default: "Otwórz link"
+        case .email: L10n.t("scan.writeEmail")
+        case .phone: L10n.t("scan.call")
+        default: L10n.t("scan.openLink")
         }
     }
 
     private var copyTitle: String {
-        if case .wifi = payload { return "Kopiuj całość" }
-        return "Kopiuj"
+        if case .wifi = payload { return L10n.t("scan.copyAll") }
+        return L10n.t("scan.copy")
     }
 
     private func wifiDetails(_ wifi: Payload.WiFi) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            detailRow("Sieć", wifi.ssid)
-            detailRow("Hasło", wifi.password ?? "brak (sieć otwarta)")
+            detailRow(L10n.t("scan.wifiNetwork"), wifi.ssid)
+            detailRow(L10n.t("scan.wifiPassword"), wifi.password ?? L10n.t("scan.wifiNoPassword"))
             if let security = wifi.security {
-                detailRow("Zabezpieczenia", security)
+                detailRow(L10n.t("scan.wifiSecurity"), security)
             }
             if wifi.hidden {
-                detailRow("Ukryta", "tak")
+                detailRow(L10n.t("scan.wifiHidden"), L10n.t("scan.wifiYes"))
             }
         }
     }

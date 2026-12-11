@@ -13,8 +13,12 @@ from .qr import CORRECTIONS
 from .shortcut import GENERATE_DEFAULT, SCAN_DEFAULT, Shortcut
 
 ACTIONS = ("generate", "scan")
-ACTION_TITLES = {"generate": "Kod QR ze schowka", "scan": "Skanuj ekran"}
 DEFAULTS = {"generate": GENERATE_DEFAULT, "scan": SCAN_DEFAULT}
+
+
+def action_title(action: str) -> str:
+    """Name of the action ("generate" / "scan") in the current language."""
+    return i18n.t(f"action.{action}")
 
 
 def default_dir() -> Path:

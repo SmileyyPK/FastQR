@@ -149,8 +149,8 @@ struct PanelHeader: View {
                     .contentShape(Circle())
             }
             .buttonStyle(.plain)
-            .help("Zamknij (Esc)")
-            .accessibilityLabel("Zamknij")
+            .help(L10n.t("common.closeEsc"))
+            .accessibilityLabel(L10n.t("common.close"))
         }
     }
 }

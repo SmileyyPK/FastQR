@@ -24,11 +24,11 @@ enum Payload: Equatable {
     /// Krótka nazwa rodzaju, np. do etykiety nad wynikiem.
     var label: String {
         switch self {
-        case .link: "Link"
-        case .email: "E-mail"
-        case .phone: "Telefon"
-        case .wifi: "Wi-Fi"
-        case .text: "Tekst"
+        case .link: L10n.t("payload.link")
+        case .email: L10n.t("payload.email")
+        case .phone: L10n.t("payload.phone")
+        case .wifi: L10n.t("payload.wifi")
+        case .text: L10n.t("payload.text")
         }
     }
 

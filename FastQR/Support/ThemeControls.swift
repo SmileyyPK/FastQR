@@ -208,7 +208,7 @@ struct AccentSwitchStyle: ToggleStyle {
             .buttonStyle(.plain)
             .opacity(isEnabled ? 1 : 0.4)
             .accessibilityAddTraits(.isToggle)
-            .accessibilityValue(configuration.isOn ? "włączone" : "wyłączone")
+            .accessibilityValue(configuration.isOn ? L10n.t("toggle.on") : L10n.t("toggle.off"))
         }
     }
 }

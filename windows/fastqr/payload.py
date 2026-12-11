@@ -6,6 +6,8 @@ from dataclasses import dataclass
 from typing import Optional
 from urllib.parse import unquote, urlsplit
 
+from .i18n import t
+
 
 @dataclass(frozen=True)
 class WiFi:
@@ -22,12 +24,10 @@ class Payload:
     value: Optional[str] = None  # adres e-mail albo numer telefonu
     wifi: Optional[WiFi] = None
 
-    LABELS = {"link": "Link", "email": "E-mail", "phone": "Telefon", "wifi": "Wi-Fi", "text": "Tekst"}
-
     @property
     def label(self) -> str:
         """Krótka nazwa rodzaju, np. do etykiety nad wynikiem."""
-        return self.LABELS[self.kind]
+        return t(f"payload.{self.kind}")
 
     @property
     def openable_url(self) -> Optional[str]:

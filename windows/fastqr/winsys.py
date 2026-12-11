@@ -11,6 +11,7 @@ import sys
 import threading
 from typing import Callable, Optional
 
+from .i18n import t
 from .shortcut import Shortcut
 
 IS_WINDOWS = sys.platform == "win32"
@@ -72,9 +73,9 @@ class HotKeys:
                     registered.append(number)
                 else:
                     code = ctypes.get_last_error()
-                    problems[action] = (f"{s.label} jest już zajęty przez inny program. Wybierz inny skrót."
+                    problems[action] = (t("shortcut.taken", shortcut=s.label)
                                         if code == ERROR_HOTKEY_ALREADY_REGISTERED
-                                        else f"Nie udało się ustawić {s.label} (błąd {code}).")
+                                        else t("shortcut.failed", shortcut=s.label, code=code))
             ready.set()
             msg = wintypes.MSG()
             try:

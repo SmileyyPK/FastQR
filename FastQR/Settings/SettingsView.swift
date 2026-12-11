@@ -15,11 +15,11 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 30) {
                     VStack(alignment: .leading, spacing: 22) {
                         BrandBar()
-                        PageTitle(title: "Ustawienia",
-                                  subtitle: "Skróty, wygląd kodów i skanowanie ekranu.")
+                        PageTitle(title: L10n.t("settings.title"),
+                                  subtitle: L10n.t("settings.subtitle"))
                     }
 
-                    ThemedSection(number: "01", title: "Skróty") {
+                    ThemedSection(number: "01", title: L10n.t("settings.shortcuts")) {
                         ThemedRow(title: HotKeyCenter.Action.generate.title) {
                             ShortcutRecorder(action: .generate, model: model)
                         }
@@ -29,9 +29,9 @@ struct SettingsView: View {
                         }
                         RowDivider()
                         HStack {
-                            CardNote(text: "Skróty działają w każdej aplikacji. Kliknij pole i naciśnij nową kombinację.")
+                            CardNote(text: L10n.t("settings.shortcutsNote"))
                             Spacer(minLength: 12)
-                            Button("Domyślne") {
+                            Button(L10n.t("settings.defaults")) {
                                 model.stopRecording()
                                 // Najpierw zwalniamy oba, żeby zamiana miejscami nie trafiła na „już ustawiony”.
                                 model.setShortcut(nil, for: .generate)
@@ -43,31 +43,37 @@ struct SettingsView: View {
                         }
                     }
 
-                    ThemedSection(number: "02", title: "Tworzenie kodu") {
-                        ThemedRow(title: "Korekcja błędów") {
+                    ThemedSection(number: "02", title: L10n.t("settings.creating")) {
+                        ThemedRow(title: L10n.t("settings.correction")) {
                             PillSegments(selection: $s.correction, options: QRCorrection.allCases) { $0.label }
                         }
                         RowDivider()
-                        CardNote(text: "Wyższa korekcja pozwala odczytać kod nawet wtedy, gdy jest częściowo zasłonięty lub zabrudzony, ale mieści mniej tekstu. M wystarcza prawie zawsze.")
+                        CardNote(text: L10n.t("settings.correctionNote"))
                     }
 
-                    ThemedSection(number: "03", title: "Skanowanie ekranu") {
-                        Toggle("Kopiuj odczytany tekst do schowka", isOn: $s.copyScanResult)
+                    ThemedSection(number: "03", title: L10n.t("settings.scanning")) {
+                        Toggle(L10n.t("settings.copyResult"), isOn: $s.copyScanResult)
                         RowDivider()
-                        ThemedRow(title: "Zgoda na nagrywanie ekranu") {
+                        ThemedRow(title: L10n.t("settings.permission")) {
                             if hasScreenPermission {
-                                MonoLabel(text: "Włączona ✓", color: Theme.muted)
+                                MonoLabel(text: L10n.t("settings.permissionOn"), color: Theme.muted)
                             } else {
-                                Button("Otwórz Ustawienia") { model.openScreenRecordingSettings() }
+                                Button(L10n.t("common.openSettings")) { model.openScreenRecordingSettings() }
                                     .buttonStyle(.ghost(compact: true))
                             }
                         }
                         RowDivider()
-                        CardNote(text: "Zrzut ekranu powstaje tylko w pamięci, na chwilę szukania kodu. Nic nie jest zapisywane ani wysyłane. Gdy na ekranie jest kilka kodów, kopiujesz wybrany przyciskiem.")
+                        CardNote(text: L10n.t("settings.scanningNote"))
                     }
 
-                    ThemedSection(number: "04", title: "System") {
-                        Toggle("Uruchamiaj przy logowaniu", isOn: Binding(
+                    ThemedSection(number: "04", title: L10n.t("settings.system")) {
+                        ThemedRow(title: L10n.t("settings.language")) {
+                            PillSegments(selection: Binding(get: { s.language },
+                                                            set: { model.setLanguage($0) }),
+                                         options: AppLanguage.allCases) { $0.label }
+                        }
+                        RowDivider()
+                        Toggle(L10n.t("settings.launchAtLogin"), isOn: Binding(
                             get: { launchAtLogin },
                             set: { setLaunchAtLogin($0) }
                         ))
@@ -84,9 +90,9 @@ struct SettingsView: View {
 
             FooterBar {
                 Circle().fill(Theme.red).frame(width: 6, height: 6)
-                Text("Zmiany zapisują się od razu")
+                Text(L10n.t("settings.savedInstantly"))
                 Spacer()
-                Text("⌘W zamknij")
+                Text(L10n.t("settings.closeHint"))
             }
             .font(Theme.mono(11))
             .foregroundStyle(Theme.dim)
@@ -95,7 +101,7 @@ struct SettingsView: View {
         .themedWindow()
         .background {
             // ⌘W — aplikacja nie ma własnego menu, więc zamykanie okna obsługujemy sami.
-            Button("Zamknij") { NSApp.keyWindow?.performClose(nil) }
+            Button(L10n.t("common.close")) { NSApp.keyWindow?.performClose(nil) }
                 .keyboardShortcut("w")
                 .opacity(0)
                 .accessibilityHidden(true)
@@ -115,7 +121,7 @@ struct SettingsView: View {
             }
             loginError = nil
         } catch {
-            loginError = "Nie udało się zmienić autostartu: \(error.localizedDescription)"
+            loginError = L10n.t("settings.loginFailed", ["error": error.localizedDescription])
         }
         launchAtLogin = SMAppService.mainApp.status == .enabled
     }

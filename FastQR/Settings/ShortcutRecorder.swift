@@ -28,9 +28,9 @@ struct ShortcutRecorder: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help(recording ? "Naciśnij nowy skrót albo Esc, żeby przerwać" : "Kliknij i naciśnij nowy skrót")
-                .accessibilityLabel("Skrót: \(action.title)")
-                .accessibilityValue(shortcut?.displayString ?? "brak")
+                .help(recording ? L10n.t("shortcut.helpRecording") : L10n.t("shortcut.helpIdle"))
+                .accessibilityLabel(L10n.t("shortcut.accessibility", ["action": action.title]))
+                .accessibilityValue(shortcut?.displayString ?? L10n.t("shortcut.none"))
 
                 if shortcut != nil && !recording {
                     Button {
@@ -40,8 +40,8 @@ struct ShortcutRecorder: View {
                             .font(.system(size: 9, weight: .bold))
                     }
                     .buttonStyle(.ghost(compact: true))
-                    .help("Wyłącz ten skrót")
-                    .accessibilityLabel("Wyłącz skrót: \(action.title)")
+                    .help(L10n.t("shortcut.disable"))
+                    .accessibilityLabel(L10n.t("shortcut.disableAccessibility", ["action": action.title]))
                 }
             }
             if let message = model.shortcutHints[action] ?? model.shortcutProblems[action] {
@@ -56,7 +56,7 @@ struct ShortcutRecorder: View {
     }
 
     private var label: String {
-        if recording { return "Naciśnij skrót…" }
-        return shortcut?.displayString ?? "brak"
+        if recording { return L10n.t("shortcut.press") }
+        return shortcut?.displayString ?? L10n.t("shortcut.none")
     }
 }

@@ -52,21 +52,22 @@ final class AppModel {
                 updateRelease = release
                 if manual || (release.version != announcedUpdate && !panels.isShowing) {
                     announcedUpdate = release.version
-                    showMessage(header: "Aktualizacja", title: "Nowa wersja \(release.version)",
-                                message: "Pobierz ją i zastąp FastQR w folderze Aplikacje. Ustawienia i skróty zostaną.",
-                                actions: [.init(title: "Pobierz", primary: true) { [weak self] in self?.downloadUpdate() },
-                                          .init(title: "Później") { [weak self] in self?.panels.close() }])
+                    showMessage(header: L10n.t("update.header"),
+                                title: L10n.t("update.newTitle", ["version": release.version]),
+                                message: L10n.t("update.newText"),
+                                actions: [.init(title: L10n.t("update.download"), primary: true) { [weak self] in self?.downloadUpdate() },
+                                          .init(title: L10n.t("update.later")) { [weak self] in self?.panels.close() }])
                 }
             } else if manual {
-                showMessage(header: "Aktualizacja", title: "Masz najnowszą wersję",
-                            message: "FastQR \(UpdateChecker.currentVersion) jest aktualny.",
-                            actions: [.init(title: "Gotowe", primary: true) { [weak self] in self?.panels.close() }])
+                showMessage(header: L10n.t("update.header"), title: L10n.t("update.latestTitle"),
+                            message: L10n.t("update.latestText", ["version": UpdateChecker.currentVersion]),
+                            actions: [.init(title: L10n.t("common.done"), primary: true) { [weak self] in self?.panels.close() }])
             }
         } catch {
             guard manual else { return }
-            showMessage(header: "Aktualizacja", title: "Nie udało się sprawdzić",
+            showMessage(header: L10n.t("update.header"), title: L10n.t("update.failedTitle"),
                         message: error.localizedDescription,
-                        actions: [.init(title: "Gotowe", primary: true) { [weak self] in self?.panels.close() }])
+                        actions: [.init(title: L10n.t("common.done"), primary: true) { [weak self] in self?.panels.close() }])
         }
     }
 
@@ -76,11 +77,18 @@ final class AppModel {
 
     // MARK: - Okna
 
+    /// Zmienia język interfejsu od razu: widoki SwiftUI odświeżają się same, tytuł okna — tutaj.
+    func setLanguage(_ language: AppLanguage) {
+        settings.language = language
+        settingsWindow?.title = L10n.t("settings.windowTitle")
+        applyShortcuts()   // opisy problemów ze skrótami w nowym języku
+    }
+
     func showSettings() {
         panels.close()
         if settingsWindow == nil {
             let window = NSWindow(contentViewController: NSHostingController(rootView: SettingsView(model: self)))
-            window.title = "Ustawienia"
+            window.title = L10n.t("settings.windowTitle")
             window.styleMask = [.titled, .closable, .miniaturizable]
             window.isReleasedWhenClosed = false
             window.center()
@@ -103,17 +111,12 @@ final class AppModel {
         let generate = settings.generateShortcut?.displayString ?? "—"
         let scan = settings.scanShortcut?.displayString ?? "—"
         showMessage(
-            header: "Witaj",
-            title: "FastQR działa w pasku menu",
-            message: """
-            \(generate) zamienia tekst lub link ze schowka w kod QR.
-            \(scan) szuka kodu QR na ekranie i odczytuje go.
-
-            Ikona kodu QR w pasku menu ma te same akcje i Ustawienia, w których zmienisz skróty.
-            """,
+            header: L10n.t("welcome.header"),
+            title: L10n.t("welcome.title"),
+            message: L10n.t("welcome.text", ["generate": generate, "scan": scan]),
             actions: [
-                .init(title: "Gotowe", primary: true) { [weak self] in self?.panels.close() },
-                .init(title: "Ustawienia") { [weak self] in self?.showSettings() },
+                .init(title: L10n.t("common.done"), primary: true) { [weak self] in self?.panels.close() },
+                .init(title: L10n.t("common.settings")) { [weak self] in self?.showSettings() },
             ])
     }
 
@@ -127,8 +130,8 @@ final class AppModel {
             if case .failure(let error) = hotkeys.register(shortcut, for: action) {
                 let name = shortcut?.displayString ?? ""
                 switch error {
-                case .taken: problems[action] = "\(name) jest już zajęty przez inną aplikację. Wybierz inny skrót."
-                case .failed(let status): problems[action] = "Nie udało się ustawić \(name) (błąd \(status))."
+                case .taken: problems[action] = L10n.t("shortcut.taken", ["shortcut": name])
+                case .failed(let status): problems[action] = L10n.t("shortcut.failed", ["shortcut": name, "code": status])
                 }
             }
         }
@@ -141,7 +144,7 @@ final class AppModel {
         shortcutHints[action] = nil
         if let shortcut,
            let other = HotKeyCenter.Action.allCases.first(where: { $0 != action && settings.shortcut(for: $0) == shortcut }) {
-            shortcutHints[action] = "\(shortcut.displayString) jest już ustawiony dla „\(other.title)”."
+            shortcutHints[action] = L10n.t("shortcut.conflict", ["shortcut": shortcut.displayString, "action": other.title])
         } else {
             settings.setShortcut(shortcut, for: action)
         }
@@ -193,7 +196,7 @@ final class AppModel {
             setShortcut(shortcut, for: action)
             stopRecording()
         case .failure(.needsModifiers):
-            shortcutHints[action] = "Użyj co najmniej dwóch klawiszy specjalnych, np. ⌃⌥ albo ⇧⌘. Klawisze F1–F20 mogą być same."
+            shortcutHints[action] = L10n.t("shortcut.needsModifiers")
         case .failure(.onlyModifier):
             break
         }
@@ -207,7 +210,7 @@ final class AppModel {
         if let text = Clipboard.text() {
             showGenerator(text: text, note: nil)
         } else {
-            showGenerator(text: "", note: "W schowku nie ma tekstu. Wpisz go poniżej.")
+            showGenerator(text: "", note: L10n.t("generator.noClipboardText"))
         }
     }
 
@@ -228,8 +231,8 @@ final class AppModel {
         panels.hold { done in
             NSApp.activate()
             let savePanel = NSSavePanel()
-            savePanel.title = "Zapisz kod QR"
-            savePanel.nameFieldStringValue = "kod-qr.png"
+            savePanel.title = L10n.t("save.title")
+            savePanel.nameFieldStringValue = L10n.t("save.fileName")
             savePanel.allowedContentTypes = [.png]
             savePanel.canCreateDirectories = true
             savePanel.level = .modalPanel
@@ -275,10 +278,10 @@ final class AppModel {
             } catch ScreenScanner.Failure.noPermission {
                 showPermissionHelp()
             } catch {
-                showMessage(header: "Skanowanie ekranu",
-                            title: "Nie udało się zrobić zrzutu ekranu.",
-                            message: "\(error.localizedDescription)\n\nJeśli zgoda na nagrywanie ekranu została włączona przed chwilą, uruchom aplikację ponownie.",
-                            actions: [.init(title: "Uruchom ponownie", primary: true) { [weak self] in self?.relaunch() }])
+                showMessage(header: L10n.t("scan.header"),
+                            title: L10n.t("scan.failedTitle"),
+                            message: L10n.t("scan.failedText", ["error": error.localizedDescription]),
+                            actions: [.init(title: L10n.t("common.relaunch"), primary: true) { [weak self] in self?.relaunch() }])
             }
         }
     }
@@ -290,16 +293,12 @@ final class AppModel {
 
     private func showPermissionHelp() {
         showMessage(
-            header: "Skanowanie ekranu",
-            title: "Potrzebna zgoda na nagrywanie ekranu",
-            message: """
-            Żeby znaleźć kod, aplikacja robi zrzut ekranu tylko w pamięci. Nic nie jest zapisywane ani wysyłane.
-
-            Włącz „FastQR” w Ustawieniach systemowych → Prywatność i ochrona → Nagrywanie ekranu i dźwięku z systemu, a potem uruchom aplikację ponownie.
-            """,
+            header: L10n.t("scan.header"),
+            title: L10n.t("scan.permissionTitle"),
+            message: L10n.t("scan.permissionText"),
             actions: [
-                .init(title: "Otwórz Ustawienia", primary: true) { [weak self] in self?.openScreenRecordingSettings() },
-                .init(title: "Uruchom ponownie") { [weak self] in self?.relaunch() },
+                .init(title: L10n.t("common.openSettings"), primary: true) { [weak self] in self?.openScreenRecordingSettings() },
+                .init(title: L10n.t("common.relaunch")) { [weak self] in self?.relaunch() },
             ])
     }
 

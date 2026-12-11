@@ -21,8 +21,17 @@ struct Shortcut: Codable, Equatable, Hashable {
         if modifiers & UInt32(optionKey) != 0 { result += "⌥" }
         if modifiers & UInt32(shiftKey) != 0 { result += "⇧" }
         if modifiers & UInt32(cmdKey) != 0 { result += "⌘" }
-        return result + key
+        return result + displayKey
     }
+
+    /// Nazwa klawisza w języku interfejsu. Spacja jest zapisana jako „Spacja” (tak jak w starszych
+    /// ustawieniach), a pokazywana jako „Space” po angielsku.
+    var displayKey: String {
+        key == Self.spaceKey ? L10n.t("key.space") : key
+    }
+
+    /// Zapisywana nazwa spacji — nie tłumaczymy jej, bo jest częścią porównywanego skrótu.
+    static let spaceKey = "Spacja"
 
     /// Ten sam skrót dla menu SwiftUI (tylko klawisze, które menu umie pokazać).
     var menuShortcut: KeyboardShortcut? {
@@ -96,7 +105,7 @@ struct Shortcut: Codable, Equatable, Hashable {
     ]
 
     private static let specialKeyNames: [Int: String] = [
-        kVK_Space: "Spacja", kVK_Return: "↩", kVK_Tab: "⇥", kVK_Delete: "⌫", kVK_ForwardDelete: "⌦",
+        kVK_Space: spaceKey, kVK_Return: "↩", kVK_Tab: "⇥", kVK_Delete: "⌫", kVK_ForwardDelete: "⌦",
         kVK_Escape: "⎋", kVK_LeftArrow: "←", kVK_RightArrow: "→", kVK_UpArrow: "↑", kVK_DownArrow: "↓",
         kVK_Home: "↖", kVK_End: "↘", kVK_PageUp: "⇞", kVK_PageDown: "⇟",
         // Cyfry po nazwie klawisza, a nie znaku (z ⇧ byłoby „!” zamiast „1”).

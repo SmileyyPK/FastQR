@@ -12,6 +12,7 @@ from typing import Callable, Optional
 import customtkinter as ctk
 
 from . import qr
+from .i18n import plural, t
 from .payload import classify
 from .theme import (BG, DIM, ERROR_TEXT, LINE, LINE_2, MUTED, PANEL, PANEL_2, RED, TEXT, Picture, app_icon,
                     font, ghost_button, mono_font, mono_label, primary_button)
@@ -132,12 +133,8 @@ def flash(button: ctk.CTkButton, text: str, normal: str) -> None:
     button.after(1500, lambda: button.winfo_exists() and button.configure(text=normal))
 
 
-def polish_count(n: int) -> str:
-    if n == 1:
-        return "1 znak"
-    if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
-        return f"{n} znaki"
-    return f"{n} znaków"
+def char_count(n: int) -> str:
+    return plural(n, "generator.chars_one", "generator.chars_few", "generator.chars_many")
 
 
 # ---------- kod QR ze schowka ----------
@@ -148,7 +145,7 @@ class GeneratorPanel(Panel):
     def __init__(self, master, text: str, correction: str, note: Optional[str],
                  copy_image: Callable[[object, bytes], bool], save_png: Callable[["GeneratorPanel", bytes], None],
                  on_close=None) -> None:
-        super().__init__(master, "Kod QR", on_close=on_close)
+        super().__init__(master, t("generator.header"), on_close=on_close)
         self.correction = correction
         self.copy_image = copy_image
         self.save_png = save_png
@@ -184,9 +181,9 @@ class GeneratorPanel(Panel):
 
         buttons = ctk.CTkFrame(self.body, fg_color=BG)
         buttons.pack(fill="x")
-        self.copy_button = primary_button(buttons, "Kopiuj obraz", self._copy, width=130)
+        self.copy_button = primary_button(buttons, t("generator.copy_image"), self._copy, width=130)
         self.copy_button.pack(side="left")
-        self.save_button = ghost_button(buttons, "Zapisz PNG…", self._save, width=130)
+        self.save_button = ghost_button(buttons, t("generator.save_png"), self._save, width=130)
         self.save_button.pack(side="left", padx=(10, 0))
 
         self._regenerate()
@@ -209,14 +206,14 @@ class GeneratorPanel(Panel):
             self.matrix = qr.matrix(text, self.correction)
         except qr.TooLong as error:
             self.matrix = None
-            self._show_status(f"Za długi tekst: {error.size} z {error.limit} bajtów. Skróć go albo wybierz "
-                              "niższą korekcję w Ustawieniach.", ERROR_TEXT)
+            self._show_status(t("generator.too_long", size=error.size, limit=error.limit), ERROR_TEXT)
         except qr.EmptyText:
             self.matrix = None
-            self._show_status("Wpisz tekst albo link, a kod pojawi się od razu.", DIM)
+            self._show_status(t("generator.empty"), DIM)
         else:
             label = classify(text).label
-            self._show_status(f"{label} · {polish_count(len(text))} · korekcja {self.correction}", DIM)
+            self._show_status(t("generator.status", kind=label, count=char_count(len(text)), level=self.correction),
+                              DIM)
 
         if self.matrix:
             m = self.matrix
@@ -255,9 +252,9 @@ class GeneratorPanel(Panel):
         if img is None:
             return
         if self.copy_image(img, qr.png_bytes(img)):
-            flash(self.copy_button, "Skopiowano ✓", "Kopiuj obraz")
+            flash(self.copy_button, t("common.copied"), t("generator.copy_image"))
         else:
-            flash(self.copy_button, "Nie udało się", "Kopiuj obraz")
+            flash(self.copy_button, t("generator.copy_failed"), t("generator.copy_image"))
 
     def _save(self) -> None:
         img = self.full_image()
@@ -271,24 +268,16 @@ class ScanPanel(Panel):
     def __init__(self, master, codes: list[str], auto_copied: bool, copy_text: Callable[[str], None],
                  open_url: Callable[[str], None], rescan: Callable[[], None], on_close=None) -> None:
         n = len(codes)
-        if n == 0:
-            title = "Skanowanie ekranu"
-        elif n == 1:
-            title = "Znaleziono kod QR"
-        elif 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14:
-            title = f"Znaleziono {n} kody QR"
-        else:
-            title = f"Znaleziono {n} kodów QR"
+        title = t("scan.header") if n == 0 else plural(n, "scan.found_one", "scan.found_few", "scan.found_many")
         super().__init__(master, title, width=420, on_close=on_close)
         self.copy_text = copy_text
         self.open_url = open_url
         self._copied_labels: list[ctk.CTkLabel] = []
 
         if not codes:
-            self.text(self.body, "Nie widzę kodu QR na ekranie.", size=17, color=TEXT, bold=True).pack(fill="x")
-            self.text(self.body, "Sprawdź, czy kod jest cały widoczny i niczym nie zasłonięty. Jeśli jest "
-                                 "bardzo mały, powiększ go (Ctrl +) i spróbuj jeszcze raz.").pack(fill="x", pady=(8, 14))
-            primary_button(self.body, "Skanuj ponownie", rescan).pack(anchor="w")
+            self.text(self.body, t("scan.not_found_title"), size=17, color=TEXT, bold=True).pack(fill="x")
+            self.text(self.body, t("scan.not_found_text")).pack(fill="x", pady=(8, 14))
+            primary_button(self.body, t("scan.again"), rescan).pack(anchor="w")
         else:
             holder = self.body
             if n > 2:
@@ -309,17 +298,17 @@ class ScanPanel(Panel):
         top = ctk.CTkFrame(inner, fg_color=PANEL)
         top.pack(fill="x")
         mono_label(top, payload.label, color=RED).pack(side="left")
-        copied_label = mono_label(top, "Skopiowano do schowka ✓" if copied else "", color=MUTED)
+        copied_label = mono_label(top, t("scan.copied_to_clipboard") if copied else "", color=MUTED)
         copied_label.pack(side="right")
         self._copied_labels.append(copied_label)
 
         if payload.wifi:
             w = payload.wifi
-            rows = [("Sieć", w.ssid), ("Hasło", w.password or "brak (sieć otwarta)")]
+            rows = [(t("scan.wifi_network"), w.ssid), (t("scan.wifi_password"), w.password or t("scan.wifi_no_password"))]
             if w.security:
-                rows.append(("Zabezpieczenia", w.security))
+                rows.append((t("scan.wifi_security"), w.security))
             if w.hidden:
-                rows.append(("Ukryta", "tak"))
+                rows.append((t("scan.wifi_hidden"), t("scan.wifi_yes")))
             for name, value in rows:
                 row = ctk.CTkFrame(inner, fg_color=PANEL)
                 row.pack(fill="x", pady=(6, 0))
@@ -336,24 +325,24 @@ class ScanPanel(Panel):
         buttons.pack(fill="x", pady=(12, 0))
         url = payload.openable_url
         if url:
-            title = {"email": "Napisz e-mail", "phone": "Zadzwoń"}.get(payload.kind, "Otwórz link")
+            title = {"email": t("scan.write_email"), "phone": t("scan.call")}.get(payload.kind, t("scan.open_link"))
             primary_button(buttons, title, lambda: self.open_url(url), width=120).pack(side="left", padx=(0, 8))
         if payload.wifi and payload.wifi.password:
             password = payload.wifi.password
-            pw_button = primary_button(buttons, "Kopiuj hasło", None, width=120)
+            pw_button = primary_button(buttons, t("scan.copy_password"), None, width=120)
 
             def copy_password() -> None:
                 self.copy_text(password)
                 self._clear_copied()
-                flash(pw_button, "Skopiowano ✓", "Kopiuj hasło")
+                flash(pw_button, t("common.copied"), t("scan.copy_password"))
             pw_button.configure(command=copy_password)
             pw_button.pack(side="left", padx=(0, 8))
 
         def copy_all() -> None:
             self.copy_text(code)
             self._clear_copied()
-            copied_label.configure(text="SKOPIOWANO DO SCHOWKA ✓")
-        ghost_button(buttons, "Kopiuj całość" if payload.wifi else "Kopiuj", copy_all, width=100).pack(side="left")
+            copied_label.configure(text=t("scan.copied_to_clipboard").upper())
+        ghost_button(buttons, t("scan.copy_all") if payload.wifi else t("scan.copy"), copy_all, width=100).pack(side="left")
 
     def _clear_copied(self) -> None:
         for label in self._copied_labels:

@@ -12,8 +12,9 @@ from typing import Callable, Optional
 
 import customtkinter as ctk
 
-from . import APP_NAME, REPO, __version__, scanner, updates, winsys
+from . import APP_NAME, REPO, __version__, i18n, scanner, updates, winsys
 from .fonts import load_fonts
+from .i18n import t
 from .panels import Action, GeneratorPanel, MessagePanel, Panel, ScanPanel
 from .settings import Settings
 from .tray import Tray
@@ -28,6 +29,7 @@ class FastQRApp:
         self.root = ctk.CTk()
         self.root.withdraw()  # główne okno jest niewidoczne – są tylko okienka i Ustawienia
         self.settings = settings or Settings.load()
+        i18n.set_language(self.settings.language)
         self.clipboard = winsys.Clipboard(self.root)
         self.hotkeys = winsys.HotKeys(lambda action: self.call_soon(lambda: self.run_action(action)))
         self.tray = Tray(self)
@@ -101,7 +103,7 @@ class FastQRApp:
         if text is not None:
             self._generator(text, None)
         else:
-            self._generator("", "W schowku nie ma tekstu. Wpisz go poniżej.")
+            self._generator("", t("generator.no_clipboard_text"))
 
     def generate_from_typing(self) -> None:
         self._generator("", None)
@@ -114,14 +116,14 @@ class FastQRApp:
     def _save_png(self, panel: Panel, png: bytes) -> None:
         done = panel.hold()
         try:
-            path = filedialog.asksaveasfilename(parent=panel, title="Zapisz kod QR", initialfile="kod-qr.png",
-                                                defaultextension=".png", filetypes=[("Obraz PNG", "*.png")])
+            path = filedialog.asksaveasfilename(parent=panel, title=t("save.title"), initialfile=t("save.file_name"),
+                                                defaultextension=".png", filetypes=[(t("save.file_type"), "*.png")])
             if path:
                 try:
                     with open(path, "wb") as f:
                         f.write(png)
                 except OSError as error:
-                    messagebox.showerror("FastQR", f"Nie udało się zapisać pliku:\n{error}", parent=panel)
+                    messagebox.showerror("FastQR", t("save.failed", error=error), parent=panel)
         finally:
             done()
 
@@ -155,8 +157,8 @@ class FastQRApp:
 
     def _scan_failed(self, message: str) -> None:
         self._scanning = False
-        self.message("Skanowanie ekranu", "Nie udało się zrobić zrzutu ekranu.", message,
-                     [Action("Zamknij", self.close_panel, primary=True)])
+        self.message(t("scan.header"), t("scan.failed"), message,
+                     [Action(t("common.close"), self.close_panel, primary=True)])
 
     def _open(self, url: str) -> None:
         self.close_panel()
@@ -166,6 +168,20 @@ class FastQRApp:
             webbrowser.open(url)
 
     # ---------- ustawienia ----------
+
+    def set_language(self, language: str) -> None:
+        """Zmienia język od razu: zapisuje wybór, odświeża menu w zasobniku i buduje okno Ustawień od nowa."""
+        language = i18n.normalize(language)
+        if language == self.settings.language and language == i18n.get_language():
+            return
+        self.settings.language = language
+        self.settings.save()
+        i18n.set_language(language)
+        self.apply_shortcuts()  # opisy problemów ze skrótami w nowym języku (odświeża też zasobnik)
+        if self.settings_window is not None:
+            window, self.settings_window = self.settings_window, None
+            window.close(notify=False)
+            self.show_settings()
 
     def show_settings(self) -> None:
         from .settings_window import SettingsWindow
@@ -188,19 +204,17 @@ class FastQRApp:
         gen = self.settings.shortcuts.get("generate")
         scan = self.settings.shortcuts.get("scan")
         self.message(
-            "Witaj", "FastQR działa w zasobniku systemowym",
-            f"{gen.label if gen else '—'} zamienia tekst lub link ze schowka w kod QR.\n"
-            f"{scan.label if scan else '—'} szuka kodu QR na ekranie i go odczytuje.\n\n"
-            "Ikona FastQR obok zegara (czasem schowana pod strzałką ^) ma te same akcje i Ustawienia, "
-            "w których zmienisz skróty.",
-            [Action("Gotowe", self.close_panel, primary=True), Action("Ustawienia", self.show_settings)])
+            t("welcome.header"), t("welcome.title"),
+            t("welcome.text", generate=gen.label if gen else "—", scan=scan.label if scan else "—"),
+            [Action(t("common.done"), self.close_panel, primary=True),
+             Action(t("common.settings"), self.show_settings)])
 
     # ---------- aktualizacje ----------
 
     def update_menu_title(self) -> str:
         if self.update_release:
-            return f"Pobierz nową wersję {self.update_release.version}…"
-        return "Sprawdź aktualizacje…"
+            return t("menu.download_update", version=self.update_release.version)
+        return t("menu.check_updates")
 
     def update_clicked(self) -> None:
         if self.update_release:
@@ -223,14 +237,14 @@ class FastQRApp:
             return  # nie zasłaniamy kodu QR — nowa wersja i tak czeka w menu
         if found and (manual or found.version != self._update_announced):
             self._update_announced = found.version
-            self.message("Aktualizacja", f"Nowa wersja {found.version}",
-                         "Pobierz ją i zastąp obecny plik FastQR. Ustawienia i skróty zostaną.",
-                         [Action("Pobierz", lambda: self._open(found.download_url), primary=True),
-                          Action("Później", self.close_panel)])
+            self.message(t("update.header"), t("update.new_title", version=found.version),
+                         t("update.new_text"),
+                         [Action(t("update.download"), lambda: self._open(found.download_url), primary=True),
+                          Action(t("update.later"), self.close_panel)])
         elif manual:
-            self.message("Aktualizacja", "Nie udało się sprawdzić" if error else "Masz najnowszą wersję",
-                         error or f"FastQR {__version__} jest aktualny.",
-                         [Action("Gotowe", self.close_panel, primary=True)])
+            self.message(t("update.header"), t("update.failed_title") if error else t("update.latest_title"),
+                         error or t("update.latest_text", version=__version__),
+                         [Action(t("common.done"), self.close_panel, primary=True)])
 
     # ---------- start / koniec ----------
 
@@ -257,7 +271,7 @@ def run() -> None:
     if not winsys.single_instance():
         # FastQR już działa – druga kopia nie dostałaby skrótów; pokazujemy tylko podpowiedź.
         import ctypes
-        ctypes.windll.user32.MessageBoxW(None, "FastQR już działa. Jego ikona jest w zasobniku obok zegara.",
-                                         "FastQR", 0x40)
+        i18n.set_language(Settings.load().language)
+        ctypes.windll.user32.MessageBoxW(None, t("already_running"), "FastQR", 0x40)
         return
     FastQRApp().run()

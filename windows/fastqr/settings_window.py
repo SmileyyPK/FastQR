@@ -6,9 +6,10 @@ from typing import TYPE_CHECKING, Callable, Optional
 
 import customtkinter as ctk
 
-from . import __version__, winsys
+from . import __version__, i18n, winsys
+from .i18n import t
 from .qr import CORRECTIONS
-from .settings import ACTION_TITLES, ACTIONS
+from .settings import ACTIONS, action_title
 from .shortcut import RecordingProblem, Shortcut, from_keypress
 from .theme import (BG, BG_2, DIM, ERROR_TEXT, LINE, LINE_2, MUTED, PANEL, PANEL_2, RED, RED_HOVER, TEXT,
                     app_icon, font, ghost_button, mono_font, set_window_icon)
@@ -30,7 +31,7 @@ class SettingsWindow(ctk.CTkToplevel):
         self.hint_labels: dict[str, ctk.CTkLabel] = {}
         self.hints: dict[str, str] = {}
 
-        self.title("FastQR – Ustawienia")
+        self.title(t("settings.window_title"))
         x, y = self.winfo_pointerxy()
         left, top, right, bottom = winsys.work_area_at(x, y) or (
             0, 0, self.winfo_screenwidth(), self.winfo_screenheight())
@@ -50,11 +51,11 @@ class SettingsWindow(ctk.CTkToplevel):
         page.pack(fill="both", expand=True, padx=28, pady=(14, 32))
 
         self._brand(page)
-        ctk.CTkLabel(page, text="Ustawienia", text_color=TEXT, font=font(34, bold=True), anchor="w").pack(fill="x")
-        ctk.CTkLabel(page, text="Skróty, wygląd kodów i skanowanie ekranu.", text_color=MUTED, font=font(13),
+        ctk.CTkLabel(page, text=t("settings.title"), text_color=TEXT, font=font(34, bold=True), anchor="w").pack(fill="x")
+        ctk.CTkLabel(page, text=t("settings.subtitle"), text_color=MUTED, font=font(13),
                      anchor="w").pack(fill="x", pady=(2, 26))
 
-        card = self._section(page, "01", "Skróty")
+        card = self._section(page, "01", t("settings.shortcuts"))
         for i, action in enumerate(ACTIONS):
             if i:
                 self._divider(card)
@@ -62,12 +63,11 @@ class SettingsWindow(ctk.CTkToplevel):
         self._divider(card)
         row = ctk.CTkFrame(card, fg_color=PANEL)
         row.pack(fill="x")
-        self._note(row, "Skróty działają w każdym programie. Kliknij pole i naciśnij nową kombinację.").pack(
-            side="left", fill="x", expand=True)
-        ghost_button(row, "Domyślne", self._defaults, compact=True, width=90).pack(side="right", padx=(12, 0))
+        self._note(row, t("settings.shortcuts_note")).pack(side="left", fill="x", expand=True)
+        ghost_button(row, t("settings.defaults"), self._defaults, compact=True, width=90).pack(side="right", padx=(12, 0))
 
-        card = self._section(page, "02", "Tworzenie kodu")
-        row = self._row(card, "Korekcja błędów")
+        card = self._section(page, "02", t("settings.creating"))
+        row = self._row(card, t("settings.correction"))
         labels = {v[0]: k for k, v in CORRECTIONS.items()}
         segmented = ctk.CTkSegmentedButton(
             row, values=list(labels), command=lambda label: self._set_correction(labels[label]),
@@ -76,31 +76,38 @@ class SettingsWindow(ctk.CTkToplevel):
         segmented.set(CORRECTIONS[app.settings.correction][0])
         segmented.pack(side="right")
         self._divider(card)
-        self._note(card, "Wyższa korekcja pozwala odczytać kod nawet wtedy, gdy jest częściowo zasłonięty lub "
-                         "zabrudzony, ale mieści mniej tekstu. M wystarcza prawie zawsze.").pack(fill="x")
+        self._note(card, t("settings.correction_note")).pack(fill="x")
 
-        card = self._section(page, "03", "Skanowanie ekranu")
-        self.copy_switch = self._switch(card, "Kopiuj odczytany tekst do schowka", app.settings.copy_scan_result,
+        card = self._section(page, "03", t("settings.scanning"))
+        self.copy_switch = self._switch(card, t("settings.copy_result"), app.settings.copy_scan_result,
                                         self._set_copy)
         self._divider(card)
-        self._note(card, "Windows nie wymaga osobnej zgody. Zrzut ekranu powstaje tylko w pamięci, na chwilę "
-                         "szukania kodu. Nic nie jest zapisywane ani wysyłane. Gdy na ekranie jest kilka kodów, "
-                         "kopiujesz wybrany przyciskiem.").pack(fill="x")
+        self._note(card, t("settings.scanning_note")).pack(fill="x")
 
-        card = self._section(page, "04", "System")
+        card = self._section(page, "04", t("settings.system"))
+        row = self._row(card, t("settings.language"))
+        names = {name: code for code, name in i18n.LANGUAGES.items()}
+        self.language_buttons = ctk.CTkSegmentedButton(
+            row, values=list(names), # po chwili: zmiana języka buduje to okno od nowa, więc nie niszczymy go w trakcie kliknięcia
+            command=lambda name: self.app.root.after(1, lambda: self.app.set_language(names[name])),
+            font=mono_font(11), fg_color=PANEL_2, selected_color=RED, selected_hover_color=RED_HOVER,
+            unselected_color=PANEL_2, unselected_hover_color="#1d1d21", text_color=TEXT, corner_radius=14, height=28)
+        self.language_buttons.set(i18n.LANGUAGES[app.settings.language])
+        self.language_buttons.pack(side="right")
+        self._divider(card)
         available = winsys.autostart_available()
-        self.autostart_switch = self._switch(card, "Uruchamiaj przy starcie Windowsa",
+        self.autostart_switch = self._switch(card, t("settings.autostart"),
                                              winsys.autostart_enabled(), self._set_autostart)
         if not available:
             self.autostart_switch.configure(state="disabled")
-            self._note(card, "Autostart działa w wersji .exe pobranej z Releases.").pack(fill="x", pady=(8, 0))
+            self._note(card, t("settings.autostart_exe_only")).pack(fill="x", pady=(8, 0))
         self.autostart_error = self._note(card, "", color=ERROR_TEXT)
 
         footer = ctk.CTkFrame(self, fg_color=BG_2, height=40, corner_radius=0, border_width=0)
         footer.pack(fill="x", side="bottom")
         ctk.CTkFrame(footer, fg_color=RED, width=6, height=6, corner_radius=3).pack(side="left", padx=(28, 8))
-        ctk.CTkLabel(footer, text="Zmiany zapisują się od razu", text_color=DIM, font=mono_font(11)).pack(side="left")
-        ctk.CTkLabel(footer, text="Esc zamknij", text_color=DIM, font=mono_font(11)).pack(side="right", padx=28)
+        ctk.CTkLabel(footer, text=t("settings.saved_instantly"), text_color=DIM, font=mono_font(11)).pack(side="left")
+        ctk.CTkLabel(footer, text=t("settings.esc_close"), text_color=DIM, font=mono_font(11)).pack(side="right", padx=28)
 
         self._refresh_shortcuts()
         self.after(50, lambda: winsys.bring_to_front(self))
@@ -154,7 +161,7 @@ class SettingsWindow(ctk.CTkToplevel):
     # ---------- skróty ----------
 
     def _shortcut_row(self, master, action: str) -> None:
-        row = self._row(master, ACTION_TITLES[action])
+        row = self._row(master, action_title(action))
         right = ctk.CTkFrame(row, fg_color=PANEL)
         right.pack(side="right")
         line = ctk.CTkFrame(right, fg_color=PANEL)
@@ -220,7 +227,7 @@ class SettingsWindow(ctk.CTkToplevel):
         if shortcut is not None:
             other = self.app.settings.conflict(shortcut, action)
             if other:
-                self.hints[action] = f"{shortcut.label} jest już ustawiony dla „{ACTION_TITLES[other]}”."
+                self.hints[action] = t("shortcut.conflict", shortcut=shortcut.label, action=action_title(other))
                 self._refresh_shortcuts()
                 return
         self.app.settings.shortcuts[action] = shortcut
@@ -244,7 +251,7 @@ class SettingsWindow(ctk.CTkToplevel):
             recording = self.recording == action
             recorder = self.recorders[action]
             recorder.configure(
-                text="Naciśnij skrót…" if recording else (shortcut.label if shortcut else "brak"),
+                text=t("shortcut.press") if recording else (shortcut.label if shortcut else t("shortcut.none")),
                 text_color=RED if recording else (TEXT if shortcut else DIM),
                 border_color=RED if recording else LINE_2)
             clear = self.clear_buttons[action]
@@ -278,18 +285,19 @@ class SettingsWindow(ctk.CTkToplevel):
             winsys.set_autostart(enabled)
             self.autostart_error.pack_forget()
         except OSError as error:
-            self.autostart_error.configure(text=f"Nie udało się zmienić autostartu: {error}")
+            self.autostart_error.configure(text=t("settings.autostart_failed", error=error))
             self.autostart_error.pack(fill="x", pady=(8, 0))
         if winsys.autostart_enabled():
             self.autostart_switch.select()
         else:
             self.autostart_switch.deselect()
 
-    def close(self) -> None:
+    def close(self, notify: bool = True) -> None:
+        """notify=False: okno budowane od nowa (zmiana języka) – aplikacja sama wie, że je zamknęła."""
         self.stop_recording()
         callback, self._on_close = self._on_close, None
         self.destroy()
-        if callback:
+        if callback and notify:
             callback()
 
 

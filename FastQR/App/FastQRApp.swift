@@ -37,19 +37,19 @@ private struct MenuContent: View {
         Divider()
         Button(HotKeyCenter.Action.generate.title) { model.generateFromClipboard() }
             .keyboardShortcut(model.settings.generateShortcut?.menuShortcut)
-        Button("Kod QR z wpisanego tekstu…") { model.generateFromTyping() }
+        Button(L10n.t("menu.fromTyping")) { model.generateFromTyping() }
         Button(HotKeyCenter.Action.scan.title) { model.scanScreen() }
             .keyboardShortcut(model.settings.scanShortcut?.menuShortcut)
         Divider()
-        Button("Ustawienia…") { model.showSettings() }
+        Button(L10n.t("menu.settings")) { model.showSettings() }
             .keyboardShortcut(",")
         if let release = model.updateRelease {
-            Button("Pobierz nową wersję \(release.version)…") { model.downloadUpdate() }
+            Button(L10n.t("menu.downloadUpdate", ["version": release.version])) { model.downloadUpdate() }
         } else {
-            Button("Sprawdź aktualizacje…") { Task { await model.checkForUpdates() } }
+            Button(L10n.t("menu.checkUpdates")) { Task { await model.checkForUpdates() } }
         }
         Divider()
-        Button("Zakończ") { NSApp.terminate(nil) }
+        Button(L10n.t("menu.quit")) { NSApp.terminate(nil) }
             .keyboardShortcut("q")
     }
 }
