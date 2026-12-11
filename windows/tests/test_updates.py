@@ -8,7 +8,7 @@ import unittest
 import urllib.error
 from unittest import mock
 
-from fastqr import updates
+from fastqr import i18n, updates
 
 
 def fake_opener(payload=None, error=None):
@@ -56,11 +56,20 @@ class CheckTest(unittest.TestCase):
 
     def test_errors_are_readable(self):
         cases = [(urllib.error.URLError("offline"), "internet"),
-                 (urllib.error.HTTPError("u", 404, "nf", {}, None), "wydania"),
-                 (urllib.error.HTTPError("u", 403, "rl", {}, None), "ograniczył")]
+                 (urllib.error.HTTPError("u", 404, "nf", {}, None), "no releases"),
+                 (urllib.error.HTTPError("u", 403, "rl", {}, None), "limiting")]
         for error, text in cases:
             with self.subTest(text=text), self.assertRaisesRegex(updates.UpdateError, text):
                 updates.check("X", "App", "1.0.0", opener=fake_opener(error=error))
+
+    def test_errors_follow_the_language(self):
+        i18n.set_language("pl")
+        try:
+            with self.assertRaisesRegex(updates.UpdateError, "ograniczył"):
+                updates.check("X", "App", "1.0.0",
+                              opener=fake_opener(error=urllib.error.HTTPError("u", 403, "rl", {}, None)))
+        finally:
+            i18n.set_language("en")
 
     def test_background_check_reports_result_and_never_raises(self):
         results, done = [], threading.Event()

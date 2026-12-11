@@ -45,7 +45,7 @@ def test_generator_follows_text(app):
     app.settings.correction = "H"
     panel.correction = "H"
     panel._regenerate()
-    assert "Za długi tekst" in panel.status.cget("text")
+    assert "Text too long" in panel.status.cget("text")
     panel.close()
     assert app.panel is None
 
@@ -79,7 +79,7 @@ def test_settings_window(app):
     window = app.settings_window
     pump(app)
     window.set_shortcut("generate", app.settings.shortcuts["scan"])  # ten sam co „Skanuj ekran”
-    assert "jest już ustawiony" in window.hints["generate"]
+    assert "is already set for" in window.hints["generate"]
     window.set_shortcut("scan", None)
     assert app.settings.shortcuts["scan"] is None
     window._defaults()
@@ -100,5 +100,31 @@ def test_update_check_shows_panel_and_menu(app, monkeypatch):
         app._tasks.get_nowait()()
     pump(app)
     assert isinstance(app.panel, MessagePanel)
-    assert app.update_menu_title() == "Pobierz nową wersję 9.0.0…"
+    assert app.update_menu_title() == "Download new version 9.0.0…"
     app.close_panel()
+
+
+def test_language_switch_rebuilds_settings_and_persists(app):
+    from fastqr import i18n
+    assert app.settings.language == "en" and i18n.get_language() == "en"
+    app.update_release = None
+    app.show_settings()
+    old = app.settings_window
+    pump(app)
+    assert old.title() == "FastQR – Settings"
+
+    app.set_language("pl")
+    pump(app)
+    window = app.settings_window
+    assert window is not None and window is not old and not old.winfo_exists()
+    assert window.title() == "FastQR – Ustawienia"
+    assert window.language_buttons.get() == "Polski"
+    assert app.update_menu_title() == "Sprawdź aktualizacje…"
+    assert Settings.load(app.settings.path.parent).language == "pl"  # saved right away
+
+    app.set_language("en")
+    pump(app)
+    assert app.settings_window.title() == "FastQR – Settings"
+    assert Settings.load(app.settings.path.parent).language == "en"
+    app.settings_window.close()
+    assert app.settings_window is None

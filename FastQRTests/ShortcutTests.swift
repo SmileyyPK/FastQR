@@ -37,7 +37,12 @@ final class ShortcutTests: XCTestCase {
     func testModifierOrderLikeMacMenus() throws {
         let all = try Shortcut.from(keyCode: UInt16(kVK_Space), flags: [.command, .shift, .option, .control],
                                     characters: " ").get()
+        L10n.shared.language = .en
+        defer { L10n.shared.language = .en }
+        XCTAssertEqual(all.displayString, "⌃⌥⇧⌘Space")
+        L10n.shared.language = .pl
         XCTAssertEqual(all.displayString, "⌃⌥⇧⌘Spacja")
+        XCTAssertEqual(all.key, Shortcut.spaceKey, "zapisana nazwa klawisza nie zależy od języka")
         XCTAssertEqual(all.menuShortcut?.key, .space)
     }
 

@@ -34,6 +34,7 @@
 		A157F1C5DB31A7822971089F /* ScreenScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAAA462D96332D24A6426A8A /* ScreenScanner.swift */; };
 		A4E680C0CBACF3B194064CAB /* QRGeneratorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0679785193AE66912985403F /* QRGeneratorTests.swift */; };
 		B4186C3DB20BF332D6FE9ADB /* JetBrainsMono-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BEB0EBE66A231C1BD57E3CE7 /* JetBrainsMono-Bold.ttf */; };
+		C56EEE4D24C8716D470CE557 /* L10nTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E07ECCF1679E76DDD1E7D77C /* L10nTests.swift */; };
 		C6D63A3814A8585E9A77EAFE /* QRGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6730484B485E940205CB1E79 /* QRGenerator.swift */; };
 		E995F217B3297D45BAA4D50E /* OFL-SpaceGrotesk.txt in Resources */ = {isa = PBXBuildFile; fileRef = 5F82BA1B5997D49579E5805F /* OFL-SpaceGrotesk.txt */; };
 		F6007EE4E715A9E25D3C25C6 /* ScanResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F5927BEB0EA58CDD0505C35 /* ScanResultView.swift */; };
@@ -86,6 +87,7 @@
 		BEB0EBE66A231C1BD57E3CE7 /* JetBrainsMono-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "JetBrainsMono-Bold.ttf"; sourceTree = "<group>"; };
 		CE977C891CE187B6E6853A7D /* JetBrainsMono-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "JetBrainsMono-Regular.ttf"; sourceTree = "<group>"; };
 		DA90DCDEB856F76EFB2BB1AA /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		E07ECCF1679E76DDD1E7D77C /* L10nTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10nTests.swift; sourceTree = "<group>"; };
 		E997F3E8F6E5054DF059E906 /* ShortcutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutTests.swift; sourceTree = "<group>"; };
 		F281EECF9C513DD4516313FF /* JetBrainsMono-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "JetBrainsMono-Medium.ttf"; sourceTree = "<group>"; };
 		F772EBE0199D9CAF4E12C763 /* UpdateCheckerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateCheckerTests.swift; sourceTree = "<group>"; };
@@ -141,6 +143,7 @@
 			isa = PBXGroup;
 			children = (
 				4EE97F33A25D59C11299BB37 /* ClipboardTests.swift */,
+				E07ECCF1679E76DDD1E7D77C /* L10nTests.swift */,
 				931BF7B0B063F1A94D53FBB7 /* PayloadTests.swift */,
 				B90F4E47F67D0BAF14D6E2C6 /* QRDetectorTests.swift */,
 				0679785193AE66912985403F /* QRGeneratorTests.swift */,
@@ -326,6 +329,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				26ECC081745D084EE8F2C39D /* ClipboardTests.swift in Sources */,
+				C56EEE4D24C8716D470CE557 /* L10nTests.swift in Sources */,
 				3AFA425C490E5DE9F37DC5D2 /* PayloadTests.swift in Sources */,
 				87AD99C88C9B87E1E989CA45 /* QRDetectorTests.swift in Sources */,
 				A4E680C0CBACF3B194064CAB /* QRGeneratorTests.swift in Sources */,
