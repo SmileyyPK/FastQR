@@ -1,344 +1,359 @@
 <p align="center">
-  <img src="assets/icon.svg" width="128" height="128" alt="Ikona FastQR">
+  <img src="assets/icon.svg" width="128" height="128" alt="FastQR icon">
 </p>
 
 <h1 align="center">FastQR</h1>
 
 <p align="center">
-  <b>Kody QR pod skrótem klawiszowym na macOS i Windows.</b><br>
-  Tekst lub link ze schowka zamienia się w kod QR, a drugi skrót odczytuje kod z ekranu.
+  <b>QR codes on a keyboard shortcut for macOS and Windows.</b><br>
+  Text or a link on the clipboard turns into a QR code, and a second shortcut reads a code from the screen.
 </p>
 
 <p align="center">
-  <a href="https://github.com/SmileyyPK/FastQR/releases/latest"><img src="https://img.shields.io/github/v/release/SmileyyPK/FastQR?label=wydanie&color=ff2a3d" alt="Najnowsze wydanie"></a>
+  <a href="https://github.com/SmileyyPK/FastQR/releases/latest"><img src="https://img.shields.io/github/v/release/SmileyyPK/FastQR?label=release&color=ff2a3d" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-111?logo=apple" alt="macOS 14+">
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Windows 10 i 11">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Windows 10 and 11">
   <img src="https://img.shields.io/badge/Swift-5-F05138?logo=swift&logoColor=white" alt="Swift">
   <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python">
-  <img src="https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-uniwersalna-333" alt="Apple Silicon i Intel">
-  <img src="https://img.shields.io/badge/internet-niepotrzebny-2ea043" alt="Działa offline">
-  <a href="https://github.com/SmileyyPK/FastQR/actions/workflows/tests.yml"><img src="https://github.com/SmileyyPK/FastQR/actions/workflows/tests.yml/badge.svg" alt="Testy"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licencja-MIT-blue" alt="Licencja MIT"></a>
+  <img src="https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-universal-333" alt="Apple Silicon and Intel">
+  <img src="https://img.shields.io/badge/internet-not%20needed-2ea043" alt="Works offline">
+  <a href="https://github.com/SmileyyPK/FastQR/actions/workflows/tests.yml"><img src="https://github.com/SmileyyPK/FastQR/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="https://smileyypk.github.io/"><b>smileyypk.github.io</b></a> · wszystkie moje aplikacje w jednym miejscu<br>
-  <sub>Dawniej „QR w sekundę”.</sub>
+  <a href="https://smileyypk.github.io/"><b>smileyypk.github.io</b></a> · all my apps in one place<br>
+  <sub>Formerly “QR w sekundę”.</sub>
 </p>
 
 ---
 
-## W skrócie
+## At a glance
 
-| macOS | Windows | Co się dzieje |
+| macOS | Windows | What happens |
 |:---:|:---:|---|
-| **⌃⌥Q** | **Ctrl+Alt+Q** | Tekst lub link ze schowka **od razu** staje się kodem QR w okienku na środku ekranu. Możesz go skopiować jako obrazek albo zapisać jako PNG. |
-| **⌃⌥S** | **Ctrl+Alt+W** | Aplikacja **szuka kodu QR na ekranie** i go odczytuje. Tekst trafia do schowka, a link otworzysz jednym kliknięciem. |
+| **⌃⌥Q** | **Ctrl+Alt+Q** | Text or a link on the clipboard **instantly** becomes a QR code in a small window in the middle of the screen. Copy it as an image or save it as PNG. |
+| **⌃⌥S** | **Ctrl+Alt+W** | The app **looks for a QR code on the screen** and reads it. The text goes to the clipboard, and a link opens with one click. |
 
-Na Macu aplikacja mieszka w pasku menu, a na Windowsie w zasobniku obok zegara. Kody tworzy
-i odczytuje bez internetu i nie zbiera żadnych danych. Obie wersje wyglądają i działają tak samo; różnice
-są opisane w sekcji [Wersja na Windows](#-wersja-na-windows).
+On a Mac the app lives in the menu bar, on Windows in the system tray next to the clock. It creates
+and reads codes without internet and collects no data. Both versions look and work the same; the
+differences are listed in [Windows version](#-windows-version). The interface is in English by default,
+Polish is one click away in Settings.
 
-## Spis treści
+## Table of contents
 
-- [Funkcje](#funkcje)
-- [Pobierz](#-pobierz)
-- [Pierwsze uruchomienie](#pierwsze-uruchomienie)
-- [Wersja na Windows](#-wersja-na-windows)
-- [Jak używać](#jak-używać)
-  - [Tworzenie kodu ze schowka](#tworzenie-kodu-ze-schowka)
-  - [Skanowanie kodu z ekranu](#skanowanie-kodu-z-ekranu)
-  - [Menu w pasku menu](#menu-w-pasku-menu)
-- [Skróty klawiszowe](#skróty-klawiszowe)
-- [Ustawienia](#ustawienia)
-- [Ile tekstu mieści kod QR](#ile-tekstu-mieści-kod-qr)
-- [Prywatność i bezpieczeństwo](#prywatność-i-bezpieczeństwo)
-- [Rozwiązywanie problemów](#rozwiązywanie-problemów)
-- [Budowanie ze źródeł](#budowanie-ze-źródeł)
-- [Jak to działa (architektura)](#jak-to-działa-architektura)
-- [Wydawanie nowej wersji](#wydawanie-nowej-wersji)
-- [Odinstalowanie](#odinstalowanie)
-- [Licencja](#licencja)
+- [Features](#-features)
+- [Download](#-download)
+- [First launch](#first-launch)
+- [Windows version](#-windows-version)
+- [How to use](#how-to-use)
+  - [Creating a code from the clipboard](#creating-a-code-from-the-clipboard)
+  - [Scanning a code on the screen](#scanning-a-code-on-the-screen)
+  - [Menu bar menu](#menu-bar-menu)
+- [Keyboard shortcuts](#keyboard-shortcuts)
+- [Settings](#settings)
+- [How much text fits in a QR code](#how-much-text-fits-in-a-qr-code)
+- [Privacy and security](#privacy-and-security)
+- [Troubleshooting](#troubleshooting)
+- [Build from source](#build-from-source)
+- [Architecture](#architecture)
+- [Releasing a new version](#releasing-a-new-version)
+- [Uninstall](#uninstall)
+- [License](#license)
 
-## Funkcje
+## ✨ Features
 
-**Tworzenie kodów**
+**Creating codes**
 
-- ⚡ **Jeden skrót, gotowy kod.** Kopiujesz link, naciskasz ⌃⌥Q i kod jest na ekranie.
-- ✏️ **Edycja na żywo.** Tekst możesz poprawić w okienku, a kod zmienia się przy każdej literze.
-- ⌨️ **Kod z wpisanego tekstu.** Gdy w schowku nic nie ma, wpisujesz tekst od razu w okienku.
-- 📋 **Kopiuj obraz.** PNG ok. 1000 × 1000 px z ostrymi krawędziami (bez rozmycia), gotowy do wklejenia
-  w Wiadomościach, Mailu, Keynote, Canvie czy Wordzie.
-- 💾 **Zapisz PNG…** w wybranym folderze.
-- 🖱️ **Przeciągnij i upuść.** Kod przeciągnięty do Findera, Maila albo czatu staje się plikiem `kod-qr.png`.
-- 🇵🇱 **Polskie znaki i emoji** działają (kod zapisuje tekst w UTF-8).
-- 🛡️ **Korekcja błędów do wyboru** (L, M, Q, H), żeby kod dało się odczytać nawet częściowo zasłonięty.
+- ⚡ **One shortcut, a ready code.** Copy a link, press ⌃⌥Q and the code is on the screen.
+- ✏️ **Live editing.** Fix the text in the window and the code changes with every letter.
+- ⌨️ **Code from typed text.** When the clipboard is empty, type the text right in the window.
+- 📋 **Copy Image.** A PNG of about 1000 × 1000 px with sharp edges (no blur), ready to paste
+  into Messages, Mail, Keynote, Canva or Word.
+- 💾 **Save PNG…** to a folder of your choice.
+- 🖱️ **Drag and drop.** Drag the code into Finder, Mail or a chat and it becomes a `qr-code.png` file.
+- 🔤 **Any characters and emoji** work, including Polish letters (the code stores text as UTF-8).
+- 🛡️ **Selectable error correction** (L, M, Q, H), so the code can be read even when partly covered.
 
-**Skanowanie kodów**
+**Scanning codes**
 
-- 🔍 **Cały ekran naraz.** Znajduje kody na wszystkich monitorach, w pełnej rozdzielczości.
-- 🔬 **Także małe kody.** Na dużych ekranach (np. 5K) szuka dodatkowo w czterech częściach ekranu.
-- 🧾 **Kilka kodów naraz.** Pokazuje wszystkie, bez powtórzeń, od góry ekranu.
-- 🧠 **Rozpoznaje zawartość:** link, e-mail, telefon, sieć Wi-Fi albo zwykły tekst.
-- 📶 **Wi-Fi:** pokazuje nazwę sieci, hasło i zabezpieczenia; hasło kopiujesz osobnym przyciskiem.
-- 📋 **Automatyczne kopiowanie.** Gdy na ekranie jest jeden kod, jego tekst od razu trafia do schowka.
+- 🔍 **The whole screen at once.** Finds codes on every monitor, at full resolution.
+- 🔬 **Small codes too.** On large screens (e.g. 5K) it also searches four parts of the screen.
+- 🧾 **Several codes at once.** Shows all of them, without duplicates, from the top of the screen.
+- 🧠 **Recognizes the content:** link, e-mail, phone, Wi-Fi network or plain text.
+- 📶 **Wi-Fi:** shows the network name, password and security; the password has its own copy button.
+- 📋 **Automatic copy.** When there is exactly one code on the screen, its text goes straight to the clipboard.
 
-**Wygoda**
+**Comfort**
 
-- 🪟 **Okienko jak Spotlight.** Nie zabiera fokusu aplikacji, w której pracujesz. Esc albo klik obok je zamyka.
-- 🎛️ **Własne skróty**, nagrywane jednym naciśnięciem.
-- 🚀 **Uruchamianie przy logowaniu** jednym przełącznikiem.
-- 🔔 **Powiadomienie o aktualizacji.** Przy starcie i raz na dobę sprawdza na GitHubie, czy jest nowa wersja,
-  i pokazuje okienko z przyciskiem **Pobierz**. Ręcznie: **Sprawdź aktualizacje…** w menu.
-- 🌑 **Czarno-czerwony wygląd** jak na stronie [smileyypk.github.io](https://smileyypk.github.io).
+- 🪟 **A window like Spotlight.** It doesn't steal focus from the app you work in. Esc or a click outside closes it.
+- 🎛️ **Custom shortcuts**, recorded with a single key press.
+- 🚀 **Launch at login** with one switch.
+- 🌐 **English or Polish.** English by default; switch to Polski in **Settings → System → Language**.
+  The change applies immediately.
+- 🔔 **Update notice.** At launch and once a day it checks GitHub for a new version and shows a
+  window with a **Download** button. Manually: **Check for Updates…** in the menu.
+- 🌑 **Black-and-red look** like the website [smileyypk.github.io](https://smileyypk.github.io).
 
-## 📥 Pobierz
+## 📥 Download
 
-Gotowa aplikacja (bez instalowania Xcode) jest w [Releases](https://github.com/SmileyyPK/FastQR/releases/latest)
-i na stronie [smileyypk.github.io](https://smileyypk.github.io):
+The ready app (no Xcode needed) is in [Releases](https://github.com/SmileyyPK/FastQR/releases/latest)
+and on [smileyypk.github.io](https://smileyypk.github.io):
 
-| System | Plik |
+| System | File |
 |---|---|
-| macOS 14 Sonoma lub nowszy (Apple Silicon i Intel) | [FastQR-macOS.zip](https://github.com/SmileyyPK/FastQR/releases/latest/download/FastQR-macOS.zip) |
-| Windows 10 i 11 (64-bit) | [FastQR-Windows.exe](https://github.com/SmileyyPK/FastQR/releases/latest/download/FastQR-Windows.exe) |
+| macOS 14 Sonoma or newer (Apple Silicon and Intel) | [FastQR-macOS.zip](https://github.com/SmileyyPK/FastQR/releases/latest/download/FastQR-macOS.zip) |
+| Windows 10 and 11 (64-bit) | [FastQR-Windows.exe](https://github.com/SmileyyPK/FastQR/releases/latest/download/FastQR-Windows.exe) |
 
 **macOS:**
 
-1. Pobierz i rozpakuj `FastQR-macOS.zip`.
-2. Przeciągnij `FastQR.app` do folderu **Aplikacje**.
-3. Uruchom aplikację (patrz niżej, co zrobić przy pierwszym uruchomieniu).
+1. Download and unzip `FastQR-macOS.zip`.
+2. Drag `FastQR.app` to the **Applications** folder.
+3. Launch the app (see below for what to do on first launch).
 
-**Windows:** pobierz `FastQR-Windows.exe` i uruchom. To jeden plik, bez instalatora. Możesz go
-przenieść w dowolne miejsce, np. do `Dokumenty\Programy`, a w Ustawieniach włączyć uruchamianie
-przy starcie Windowsa.
+**Windows:** download `FastQR-Windows.exe` and run it. It is a single file with no installer. You can
+move it anywhere, e.g. to `Documents\Programs`, and turn on starting with Windows in Settings.
 
-## Pierwsze uruchomienie
+## First launch
 
-Na Macu (Windows: patrz [Wersja na Windows](#-wersja-na-windows)):
+On a Mac (Windows: see [Windows version](#-windows-version)):
 
-1. **Ostrzeżenie macOS.** Aplikacja nie jest podpisana płatnym certyfikatem Apple, więc za pierwszym
-   razem macOS jej nie otworzy. Wejdź w **Ustawienia systemowe → Prywatność i ochrona**, przewiń w dół
-   i kliknij **Otwórz mimo to**.
-2. **Powitanie.** Na środku ekranu pojawi się okienko z dwoma skrótami. W pasku menu, przy zegarze,
-   zobaczysz ikonę kodu QR.
-3. **Zgoda na nagrywanie ekranu** (tylko do skanowania). Przy pierwszym ⌃⌥S macOS zapyta o zgodę,
-   a aplikacja pokaże przycisk **Otwórz Ustawienia**, który prowadzi prosto do właściwej listy:
-   **Prywatność i ochrona → Nagrywanie ekranu i dźwięku z systemu**. Włącz tam **FastQR**,
-   a potem kliknij **Uruchom ponownie** w okienku aplikacji. macOS widzi nową zgodę dopiero po
-   ponownym uruchomieniu.
+1. **macOS warning.** The app is not signed with a paid Apple certificate, so the first time macOS
+   won't open it. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+2. **Welcome.** A window with the two shortcuts appears in the middle of the screen. A QR code icon
+   shows up in the menu bar next to the clock.
+3. **Screen recording permission** (only for scanning). On the first ⌃⌥S macOS asks for permission,
+   and the app shows an **Open Settings** button that leads straight to the right list:
+   **Privacy & Security → Screen & System Audio Recording**. Turn on **FastQR** there,
+   then click **Relaunch** in the app's window. macOS sees the new permission only after a relaunch.
 
-> Tworzenie kodów ze schowka (⌃⌥Q) działa od razu i nie wymaga żadnych zgód.
+> Creating codes from the clipboard (⌃⌥Q) works right away and needs no permissions.
 
-## 🪟 Wersja na Windows
+## 🪟 Windows version
 
-Ta sama aplikacja, napisana w Pythonie (folder [`windows/`](windows)), z tym samym wyglądem,
-okienkami i Ustawieniami co na Macu.
+The same app, written in Python (folder [`windows/`](windows)), with the same look, windows and
+Settings as on the Mac.
 
-**Pierwsze uruchomienie.** Program nie jest podpisany płatnym certyfikatem, więc Windows może pokazać
-niebieskie okno **„System Windows ochronił ten komputer”**. Kliknij **Więcej informacji → Uruchom mimo to**.
-Potem pojawi się powitanie, a ikona FastQR trafi do zasobnika obok zegara (czasem schowana pod strzałką **^**;
-możesz ją przeciągnąć na pasek, żeby była zawsze widoczna).
+**First launch.** The program is not signed with a paid certificate, so Windows may show a blue
+**“Windows protected your PC”** window. Click **More info → Run anyway**.
+Then the welcome window appears and the FastQR icon goes to the system tray next to the clock (sometimes
+hidden under the **^** arrow; drag it onto the taskbar to keep it always visible).
 
-| Akcja | Skrót | Gdzie |
+| Action | Shortcut | Where |
 |---|---|---|
-| Kod QR ze schowka | **Ctrl+Alt+Q** | wszędzie |
-| Skanuj ekran | **Ctrl+Alt+W** | wszędzie |
-| Zamknij okienko | **Esc** | w okienku |
+| QR code from clipboard | **Ctrl+Alt+Q** | everywhere |
+| Scan screen | **Ctrl+Alt+W** | everywhere |
+| Close the window | **Esc** | in the window |
 
-**Dlaczego Ctrl+Alt+W, a nie S jak na Macu?** Na polskiej klawiaturze Ctrl+Alt działa jak prawy Alt,
-więc Ctrl+Alt+S wpisuje „ś”. Skrót na tej literze zabrałby Ci polski znak. Z tego samego powodu
-przy nagrywaniu skrótu FastQR odrzuca Ctrl+Alt + A, C, E, L, N, O, S, X, Z i podpowiada, co zrobić.
+**Why Ctrl+Alt+W and not S like on the Mac?** On a Polish keyboard Ctrl+Alt works like the right Alt,
+so Ctrl+Alt+S types “ś”. A shortcut on that letter would take a Polish character away. For the same
+reason, when recording a shortcut FastQR refuses Ctrl+Alt + A, C, E, L, N, O, S, X, Z and tells you what to do.
 
-**Czym się różni od wersji na Maca:**
+**How it differs from the Mac version:**
 
 | | macOS | Windows |
 |---|---|---|
-| Gdzie jest ikona | pasek menu | zasobnik systemowy (obok zegara) |
-| Zgoda na zrzut ekranu | trzeba włączyć w Ustawieniach systemowych | niepotrzebna |
-| Przeciąganie kodu do innej aplikacji | ✓ | – (zostaje „Kopiuj obraz” i „Zapisz PNG…”) |
-| Odczyt kodów | Vision (Apple) | [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp) |
-| Autostart | Elementy logowania | klucz `Run` w rejestrze użytkownika |
-| Ustawienia | `UserDefaults` | `%APPDATA%\FastQR\settings.json` |
+| Where the icon is | menu bar | system tray (next to the clock) |
+| Screenshot permission | must be turned on in System Settings | not needed |
+| Dragging the code into another app | ✓ | – (use “Copy image” and “Save PNG…”) |
+| Reading codes | Vision (Apple) | [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp) |
+| Autostart | Login Items | `Run` key in the user registry |
+| Settings | `UserDefaults` | `%APPDATA%\FastQR\settings.json` |
 
-Skopiowany kod trafia do schowka jednocześnie jako obrazek (Paint, Word, komunikatory) i jako PNG
-(przeglądarki), więc wkleisz go praktycznie wszędzie. Można uruchomić tylko jedną kopię programu naraz.
+A copied code goes to the clipboard both as an image (Paint, Word, messengers) and as PNG
+(browsers), so you can paste it practically anywhere. Only one copy of the program can run at a time.
 
-## Jak używać
+## How to use
 
-### Tworzenie kodu ze schowka
+### Creating a code from the clipboard
 
-1. Skopiuj tekst albo link (⌘C), np. adres strony z przeglądarki.
-2. Naciśnij **⌃⌥Q**.
-3. Na środku ekranu pojawi się okienko z kodem. Pod kodem jest pole z tekstem, a pod nim informacja,
-   co jest w kodzie, np. `Link · 28 znaków · korekcja M`.
-4. Wybierz, co dalej:
+1. Copy text or a link (⌘C), e.g. a page address from the browser.
+2. Press **⌃⌥Q**.
+3. A window with the code appears in the middle of the screen. Below the code is a text field, and
+   below it a line saying what is in the code, e.g. `Link · 28 characters · correction M`.
+4. Choose what's next:
 
-| Akcja | Co robi |
+| Action | What it does |
 |---|---|
-| **Kopiuj obraz** | Kopiuje kod do schowka jako PNG (i TIFF dla starszych aplikacji). Wklejasz go ⌘V. |
-| **Zapisz PNG…** | Otwiera okno zapisu, domyślna nazwa to `kod-qr.png`. |
-| **Przeciągnięcie kodu** | Upuszcza plik `kod-qr.png` tam, gdzie go puścisz. |
-| **Edycja tekstu** | Kod zmienia się na bieżąco. |
-| **Esc / klik obok / ✕** | Zamyka okienko. |
+| **Copy Image** | Copies the code to the clipboard as PNG (and TIFF for older apps). Paste it with ⌘V. |
+| **Save PNG…** | Opens a save dialog; the default name is `qr-code.png`. |
+| **Dragging the code** | Drops a `qr-code.png` file wherever you release it. |
+| **Editing the text** | The code updates as you type. |
+| **Esc / click outside / ✕** | Closes the window. |
 
-Uwaga: **Kopiuj obraz** zastępuje zawartość schowka obrazkiem kodu.
+Note: **Copy Image** replaces the clipboard contents with the code image.
 
-Co, jeśli…
+What if…
 
-- **w schowku nie ma tekstu** (np. jest tam obrazek albo plik)? Okienko otworzy się z pustym polem
-  i podpowiedzią, żeby wpisać tekst.
-- **tekst jest za długi?** Zamiast kodu zobaczysz komunikat, ile bajtów ma tekst i ile się mieści.
-  Skróć tekst albo wybierz niższą korekcję w Ustawieniach (patrz [Ile tekstu mieści kod QR](#ile-tekstu-mieści-kod-qr)).
-- **w schowku jest plik z Findera?** Ścieżka do pliku nie jest zamieniana w kod, bo na innym
-  urządzeniu i tak nic by nie dała.
+- **there is no text on the clipboard** (e.g. an image or a file)? The window opens with an empty field
+  and a hint to type the text.
+- **the text is too long?** Instead of a code you see how many bytes the text has and how many fit.
+  Shorten the text or pick a lower correction in Settings (see [How much text fits in a QR code](#how-much-text-fits-in-a-qr-code)).
+- **the clipboard holds a file from Finder?** The file path is not turned into a code, because it would
+  be useless on another device anyway.
 
-Spacje i nowe linie na początku i na końcu skopiowanego tekstu są usuwane.
+Spaces and new lines at the start and end of the copied text are removed.
 
-### Skanowanie kodu z ekranu
+In Polish the file name is `kod-qr.png`.
 
-1. Niech kod QR będzie widoczny na ekranie: na stronie, w PDF-ie, na zdjęciu, w wiadomości,
-   na prezentacji albo w aplikacji.
-2. Naciśnij **⌃⌥S**.
-3. Okienko pokaże wszystkie znalezione kody. Gdy jest dokładnie jeden, jego tekst jest już w schowku
-   (napis **Skopiowano do schowka ✓**).
+### Scanning a code on the screen
 
-Co aplikacja rozpoznaje i jakie daje przyciski:
+1. Make the QR code visible on the screen: on a web page, in a PDF, a photo, a message,
+   a presentation or an app.
+2. Press **⌃⌥S**.
+3. The window shows every code found. When there is exactly one, its text is already on the clipboard
+   (the label **Copied to clipboard ✓**).
 
-| Rodzaj | Przykład zawartości | Przyciski |
+What the app recognizes and which buttons it offers:
+
+| Kind | Example content | Buttons |
 |---|---|---|
-| **Link** | `https://github.com/SmileyyPK` | **Otwórz link**, **Kopiuj** |
-| **E-mail** | `mailto:ktos@example.com?subject=Hej` | **Napisz e-mail**, **Kopiuj** |
-| **Telefon** | `tel:+48123456789` | **Zadzwoń**, **Kopiuj** |
-| **Wi-Fi** | `WIFI:S:Dom;T:WPA;P:tajne123;;` | **Kopiuj hasło**, **Kopiuj całość** |
-| **Tekst** | wszystko inne | **Kopiuj** |
+| **Link** | `https://github.com/SmileyyPK` | **Open Link**, **Copy** |
+| **E-mail** | `mailto:someone@example.com?subject=Hi` | **Write E-mail**, **Copy** |
+| **Phone** | `tel:+48123456789` | **Call**, **Copy** |
+| **Wi-Fi** | `WIFI:S:Home;T:WPA;P:secret123;;` | **Copy Password**, **Copy All** |
+| **Text** | anything else | **Copy** |
 
-- Dla Wi-Fi okienko pokazuje **sieć**, **hasło**, rodzaj **zabezpieczeń** i informację, czy sieć jest ukryta.
-- Tekst w okienku możesz też zaznaczyć myszką i skopiować tylko fragment.
-- Gdy kodu nie ma, zobaczysz podpowiedź i przycisk **Skanuj ponownie**.
-- Aplikacja odczytuje kody **QR** i **Micro QR**.
+- For Wi-Fi the window shows the **network**, **password**, the **security** type and whether the network is hidden.
+- You can also select text in the window with the mouse and copy just a part.
+- When there is no code, you get a hint and a **Scan Again** button.
+- The app reads **QR** and **Micro QR** codes.
 
-### Menu w pasku menu
+### Menu bar menu
 
-Kliknij ikonę kodu QR przy zegarze:
+Click the QR code icon next to the clock:
 
-| Pozycja | Co robi |
+| Item | What it does |
 |---|---|
-| **Kod QR ze schowka** | to samo co ⌃⌥Q |
-| **Kod QR z wpisanego tekstu…** | puste okienko, w którym wpisujesz tekst |
-| **Skanuj kod QR z ekranu** | to samo co ⌃⌥S |
-| **Ustawienia…** | okno ustawień (⌘, gdy menu jest otwarte) |
-| **Sprawdź aktualizacje…** | pyta GitHuba o nową wersję; gdy jest, pozycja zmienia się w **Pobierz nową wersję** |
-| **Zakończ** | zamyka aplikację |
+| **QR Code from Clipboard** | same as ⌃⌥Q |
+| **QR Code from Typed Text…** | an empty window where you type the text |
+| **Scan QR Code on Screen** | same as ⌃⌥S |
+| **Settings…** | the settings window (⌘, while the menu is open) |
+| **Check for Updates…** | asks GitHub for a new version; when there is one, the item becomes **Download New Version** |
+| **Quit** | quits the app |
 
-## Skróty klawiszowe
+## Keyboard shortcuts
 
-| Akcja | Domyślnie | Gdzie działa |
+| Action | Default | Where it works |
 |---|:---:|---|
-| Kod QR ze schowka | **⌃⌥Q** (Control + Option + Q) | wszędzie |
-| Skanuj kod QR z ekranu | **⌃⌥S** (Control + Option + S) | wszędzie |
-| Zamknij okienko | **Esc** | w okienku aplikacji |
-| Zamknij Ustawienia | **⌘W** | w oknie Ustawień |
+| QR code from clipboard | **⌃⌥Q** (Control + Option + Q) | everywhere |
+| Scan QR code on screen | **⌃⌥S** (Control + Option + S) | everywhere |
+| Close the window | **Esc** | in the app's window |
+| Close Settings | **⌘W** | in the Settings window |
 
-**Zmiana skrótu:** Ustawienia → **Skróty** → kliknij pole ze skrótem → naciśnij nową kombinację.
-Esc przerywa nagrywanie, **✕** wyłącza skrót, a **Domyślne** przywraca ⌃⌥Q i ⌃⌥S.
+**Changing a shortcut:** Settings → **Shortcuts** → click the shortcut field → press a new combination.
+Esc cancels recording, **✕** turns the shortcut off, and **Defaults** restores ⌃⌥Q and ⌃⌥S.
 
-Zasady:
+Rules:
 
-- Skrót musi mieć **co najmniej dwa klawisze specjalne**, w tym ⌃, ⌥ lub ⌘, np. ⌃⌥, ⇧⌘, ⌃⇧.
-  Dzięki temu nie zabiera zwykłego pisania: ⌥A to przecież „ą”, a ⇧A to wielkie „A”.
-- Klawisze **F1–F20** mogą być same, bez klawiszy specjalnych.
-- Obie akcje nie mogą mieć tego samego skrótu.
-- Gdy skrót ma już inna aplikacja albo system, Ustawienia pokażą to na czerwono pod polem.
+- A shortcut needs **at least two modifier keys**, including ⌃, ⌥ or ⌘, e.g. ⌃⌥, ⇧⌘, ⌃⇧.
+  This way it doesn't block normal typing: on a Polish keyboard ⌥A is “ą”, and ⇧A is a capital “A”.
+- **F1–F20** keys can be used alone, without modifiers.
+- The two actions can't share a shortcut.
+- When another app or the system already uses a shortcut, Settings show it in red below the field.
 
-Skróty działają w każdej aplikacji i **nie wymagają** uprawnień Dostępności ani Monitorowania wejścia.
+Shortcuts work in every app and **don't need** Accessibility or Input Monitoring permissions.
 
-## Ustawienia
+## Settings
 
-Otwierasz je z menu w pasku menu: **Ustawienia…**. Zmiany zapisują się od razu.
+Open them from the menu bar menu: **Settings…**. Changes are saved instantly.
 
-| Sekcja | Ustawienie | Domyślnie | Opis |
+| Section | Setting | Default | Description |
 |---|---|:---:|---|
-| 01 Skróty | Kod QR ze schowka | ⌃⌥Q | dowolna kombinacja według zasad wyżej albo brak |
-| 01 Skróty | Skanuj kod QR z ekranu | ⌃⌥S | jak wyżej |
-| 02 Tworzenie kodu | Korekcja błędów | M · 15% | L, M, Q albo H (patrz tabela niżej) |
-| 03 Skanowanie ekranu | Kopiuj odczytany tekst do schowka | włączone | gdy na ekranie jest dokładnie jeden kod |
-| 03 Skanowanie ekranu | Zgoda na nagrywanie ekranu | — | pokazuje, czy zgoda jest włączona; jeśli nie, daje przycisk do Ustawień systemowych |
-| 04 System | Uruchamiaj przy logowaniu | wyłączone | aplikacja startuje sama po zalogowaniu |
+| 01 Shortcuts | QR Code from Clipboard | ⌃⌥Q | any combination following the rules above, or none |
+| 01 Shortcuts | Scan QR Code on Screen | ⌃⌥S | as above |
+| 02 Creating codes | Error correction | M · 15% | L, M, Q or H (see the table below) |
+| 03 Screen scanning | Copy the read text to the clipboard | on | when there is exactly one code on the screen |
+| 03 Screen scanning | Screen recording permission | — | shows whether permission is on; if not, gives a button to System Settings |
+| 04 System | Language | English | **English** or **Polski**; applies immediately to the menu, windows and messages |
+| 04 System | Launch at login | off | the app starts by itself after you log in |
 
-## Ile tekstu mieści kod QR
+On Windows the System section has **Start with Windows** instead of launch at login, and there is no
+permission row (Windows doesn't need one). The language is stored as `"language": "en"` or `"pl"`
+in `settings.json`; on a Mac in `UserDefaults` under the `language` key. Without a saved choice
+the app is in English.
 
-Im wyższa korekcja błędów, tym większą część kodu może zasłaniać np. logo albo zagięcie kartki,
-ale tym mniej tekstu się mieści. Limity dla największego kodu QR (wersja 40):
+## How much text fits in a QR code
 
-| Korekcja | Odtworzy do | Maks. bajtów | Kiedy wybrać |
+The higher the error correction, the larger the part of the code that may be covered, e.g. by a logo or
+a paper fold, but the less text fits. Limits for the largest QR code (version 40):
+
+| Correction | Recovers up to | Max bytes | When to pick |
 |:---:|:---:|:---:|---|
-| **L** | 7% kodu | 2953 | bardzo długi tekst, kod tylko na ekranie |
-| **M** (domyślna) | 15% kodu | 2331 | prawie zawsze |
-| **Q** | 25% kodu | 1663 | kod do druku |
-| **H** | 30% kodu | 1273 | kod na naklejce, plakacie, w trudnych warunkach |
+| **L** | 7% of the code | 2953 | very long text, code only on screen |
+| **M** (default) | 15% of the code | 2331 | almost always |
+| **Q** | 25% of the code | 1663 | code for print |
+| **H** | 30% of the code | 1273 | code on a sticker, poster, in rough conditions |
 
-Litery bez ogonków, cyfry i znaki z linków to po **1 bajcie**, polskie litery (ą, ę, ż…)
-po **2 bajty**, a emoji zwykle po **4 bajty**.
+Plain letters, digits and link characters take **1 byte** each, Polish letters (ą, ę, ż…)
+**2 bytes**, and emoji usually **4 bytes**.
 
-W praktyce krótszy tekst to mniejszy, prostszy kod, który łatwiej odczytać z daleka.
-Do linków warto używać krótkich adresów.
+In practice shorter text means a smaller, simpler code that is easier to read from a distance.
+Short addresses work best for links.
 
-## Prywatność i bezpieczeństwo
+## Privacy and security
 
-- 🌐 **Jedyne połączenie: sprawdzenie aktualizacji.** Jedno zapytanie do `api.github.com` o najnowsze
-  wydanie, bez żadnych Twoich danych. Tworzenie i skanowanie kodów działa całkowicie offline.
-  Automatyczne sprawdzanie wyłączysz zmienną środowiskową `SMILEYY_NO_UPDATE_CHECK=1`.
-- 📸 **Zrzut ekranu tylko w pamięci.** Powstaje na chwilę szukania kodu, nie jest zapisywany na dysku
-  ani nigdzie wysyłany. Okienka samej aplikacji i kursor są pomijane.
-- 🔗 **Nic nie otwiera się samo.** Link z kodu otwiera się wyłącznie po kliknięciu przycisku, i tylko
-  gdy to `http`, `https`, `mailto` albo `tel`. Inne adresy (np. `file:` albo adresy uruchamiające aplikacje)
-  możesz najwyżej skopiować.
-- 🔐 **Minimum uprawnień.** Bez Dostępności i bez Monitorowania wejścia. Zgoda na nagrywanie ekranu
-  jest potrzebna tylko do skanowania.
-- 📂 **Ustawienia** są zapisane lokalnie: na Macu w `UserDefaults` (`pl.smileyy.FastQR`),
-  na Windowsie w `%APPDATA%\FastQR\settings.json`.
+- 🌐 **The only connection: the update check.** One request to `api.github.com` for the latest
+  release, without any of your data. Creating and scanning codes works fully offline.
+  Turn off automatic checks with the environment variable `SMILEYY_NO_UPDATE_CHECK=1`.
+- 📸 **Screenshot only in memory.** It exists just while looking for the code, is not saved to disk
+  and not sent anywhere. The app's own windows and the cursor are left out.
+- 🔗 **Nothing opens by itself.** A link from a code opens only when you click the button, and only
+  if it is `http`, `https`, `mailto` or `tel`. Other addresses (e.g. `file:` or addresses that launch apps)
+  can only be copied.
+- 🔐 **Minimal permissions.** No Accessibility and no Input Monitoring. Screen recording permission
+  is needed only for scanning.
+- 📂 **Settings** are stored locally: on a Mac in `UserDefaults` (`pl.smileyy.FastQR`),
+  on Windows in `%APPDATA%\FastQR\settings.json`.
 
-## Rozwiązywanie problemów
+## Troubleshooting
 
 <details>
-<summary><b>Skrót nic nie robi</b></summary>
+<summary><b>The shortcut does nothing</b></summary>
 
-- Sprawdź, czy aplikacja działa: w pasku menu powinna być ikona kodu QR.
-- Otwórz **Ustawienia → Skróty**. Jeśli skrót jest zajęty przez inną aplikację, zobaczysz tam czerwony
-  komunikat. Wybierz wtedy inną kombinację.
-- Upewnij się, że skrót nie jest wyłączony (pole pokazuje „brak”).
+- Check that the app is running: there should be a QR code icon in the menu bar.
+- Open **Settings → Shortcuts**. If another app uses the shortcut, you'll see a red message there.
+  Pick a different combination.
+- Make sure the shortcut is not turned off (the field shows “none”).
 </details>
 
 <details>
-<summary><b>„Potrzebna zgoda na nagrywanie ekranu”, choć zgoda jest włączona</b></summary>
+<summary><b>“Screen recording permission needed” although the permission is on</b></summary>
 
-- macOS widzi nową zgodę dopiero po ponownym uruchomieniu aplikacji. Kliknij **Uruchom ponownie**.
-- Aplikacja jest podpisana lokalnie (ad hoc), więc po zainstalowaniu nowszej wersji macOS może jej
-  nie rozpoznać. Wejdź w **Prywatność i ochrona → Nagrywanie ekranu i dźwięku z systemu**, usuń
-  **FastQR** z listy (przycisk „−”), a potem włącz zgodę jeszcze raz.
+- macOS sees a new permission only after the app is relaunched. Click **Relaunch**.
+- The app is signed locally (ad hoc), so after installing a newer version macOS may not recognize it.
+  Go to **Privacy & Security → Screen & System Audio Recording**, remove **FastQR** from the list
+  (the “−” button), then turn the permission on again.
 </details>
 
 <details>
-<summary><b>„Nie widzę kodu QR na ekranie”</b></summary>
+<summary><b>“No QR code on the screen”</b></summary>
 
-- Kod musi być **cały widoczny** i niczym niezasłonięty, także przez inne okna.
-- Bardzo mały albo rozmazany kod powiększ (⌘+ w przeglądarce, powiększenie w Podglądzie) i spróbuj jeszcze raz.
-- Kod na innym biurku (Spaces) albo w zminimalizowanym oknie nie jest widoczny na ekranie, więc go nie znajdzie.
-- Odczytywane są kody QR i Micro QR. Inne kody (np. kreskowe, Data Matrix, Aztec) są pomijane.
+- The code must be **fully visible** and not covered, also not by other windows.
+- Zoom in on a very small or blurry code (⌘+ in the browser, zoom in Preview) and try again.
+- A code on another desktop (Spaces) or in a minimized window is not on the screen, so it won't be found.
+- QR and Micro QR codes are read. Other codes (e.g. barcodes, Data Matrix, Aztec) are skipped.
 </details>
 
 <details>
-<summary><b>„Za długi tekst”</b></summary>
+<summary><b>“Text too long”</b></summary>
 
-Kod QR ma limit długości (patrz [tabela](#ile-tekstu-mieści-kod-qr)). Skróć tekst albo wybierz
-korekcję **L** w Ustawieniach.
+A QR code has a length limit (see the [table](#how-much-text-fits-in-a-qr-code)). Shorten the text or pick
+correction **L** in Settings.
 </details>
 
 <details>
-<summary><b>Aplikacja nie otwiera się po pobraniu</b></summary>
+<summary><b>I want the app in Polish (or back in English)</b></summary>
 
-Przy pierwszym uruchomieniu wejdź w **Ustawienia systemowe → Prywatność i ochrona** i kliknij
-**Otwórz mimo to**. Jeśli to nie pomaga, w Terminalu usuń znacznik kwarantanny:
+**Settings → 04 System → Language** → **Polski** or **English**. The menu, windows and messages
+switch immediately; nothing needs a restart.
+</details>
+
+<details>
+<summary><b>The app doesn't open after downloading</b></summary>
+
+On the first launch go to **System Settings → Privacy & Security** and click **Open Anyway**.
+If that doesn't help, remove the quarantine flag in Terminal:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/FastQR.app
@@ -346,28 +361,28 @@ xattr -dr com.apple.quarantine /Applications/FastQR.app
 </details>
 
 <details>
-<summary><b>Błąd „resource fork, Finder information, or similar detritus not allowed” przy budowaniu</b></summary>
+<summary><b>Error “resource fork, Finder information, or similar detritus not allowed” when building</b></summary>
 
-Folder projektu leży w iCloud Drive (Biurko lub Dokumenty), a wynik budowania trafia do środka
-projektu. Użyj `./scripts/install.sh`, który buduje w folderze tymczasowym, albo domyślnego DerivedData.
+The project folder is in iCloud Drive (Desktop or Documents) and the build output goes inside the
+project. Use `./scripts/install.sh`, which builds in a temporary folder, or the default DerivedData.
 </details>
 
 <details>
-<summary><b>„xcodebuild: error: tool 'xcodebuild' requires Xcode”</b></summary>
+<summary><b>“xcodebuild: error: tool 'xcodebuild' requires Xcode”</b></summary>
 
 ```bash
 sudo xcode-select -s /Applications/Xcode.app
 ```
 </details>
 
-## Budowanie ze źródeł
+## Build from source
 
 ### macOS
 
-**Wymagania:** macOS 14+, **Xcode 15** lub nowszy (projekt testowany na Xcode 26.1). Bez zewnętrznych
-zależności, bez konta deweloperskiego.
+**Requirements:** macOS 14+, **Xcode 15** or newer (tested on Xcode 26.1). No external
+dependencies, no developer account.
 
-**Jedno polecenie (zalecane):**
+**One command (recommended):**
 
 ```bash
 git clone https://github.com/SmileyyPK/FastQR.git
@@ -375,186 +390,195 @@ cd FastQR
 ./scripts/install.sh
 ```
 
-Skrypt zbuduje wersję Release w folderze tymczasowym, zamknie działającą wersję, skopiuje
-`FastQR.app` do **Aplikacji** (albo do `~/Applications`, gdy brak uprawnień) i ją uruchomi.
+The script builds the Release version in a temporary folder, quits the running version, copies
+`FastQR.app` to **Applications** (or to `~/Applications` without permissions) and launches it.
 
-**W Xcode:** otwórz `FastQR.xcodeproj`, wybierz schemat **FastQR** i naciśnij **⌘R**.
+**In Xcode:** open `FastQR.xcodeproj`, choose the **FastQR** scheme and press **⌘R**.
 
-**Z terminala:**
+**From the terminal:**
 
 ```bash
 xcodebuild -project FastQR.xcodeproj -scheme FastQR -configuration Release build
 ```
 
-**Testy** (⌘U w Xcode albo):
+**Tests** (⌘U in Xcode, or):
 
 ```bash
 xcodebuild -project FastQR.xcodeproj -scheme FastQR -destination 'platform=macOS' test
 ```
 
-Testy sprawdzają:
+The tests check:
 
-- **generator:** „oczka” w trzech właściwych rogach, pojemność dla każdej korekcji (ostatni bajt się
-  mieści, następny już nie), polskie litery liczone jako 2 bajty, biały margines i ostre moduły w PNG;
-- **skaner:** kod zrobiony generatorem odczytany przez Vision (linki, polskie znaki i emoji, Wi-Fi,
-  długi tekst z korekcją H), mały kod na udawanym ekranie 5K, kilka kodów naraz bez powtórzeń;
-- **rozpoznawanie zawartości:** linki, e-mail, telefon, Wi-Fi ze znakami `\;` i `\:`, odrzucanie
-  niebezpiecznych adresów (`file:`, `javascript:` i podobnych);
-- **schowek:** usuwanie spacji, pomijanie plików z dysku, kopiowanie PNG;
-- **skróty:** zasady nagrywania, nazwy klawiszy, zapis w ustawieniach (także wyłączonego skrótu).
+- **generator:** finder patterns in the three right corners, capacity for each correction (the last byte
+  fits, the next one doesn't), Polish letters counted as 2 bytes, white margin and sharp modules in the PNG;
+- **scanner:** a code made by the generator read back by Vision (links, Polish characters and emoji, Wi-Fi,
+  long text with correction H), a small code on a fake 5K screen, several codes at once without duplicates;
+- **content recognition:** links, e-mail, phone, Wi-Fi with `\;` and `\:`, rejecting
+  unsafe addresses (`file:`, `javascript:` and the like);
+- **clipboard:** trimming spaces, skipping files from disk, copying PNG;
+- **shortcuts:** recording rules, key names, saving in settings (also a disabled shortcut);
+- **translations:** English by default, every key in both languages, matching `{placeholders}`,
+  Polish plural forms, the language setting saved and applied immediately.
 
-### Wersja na Windows
+### Windows version
 
-**Wymagania:** Python 3.12. Kod i testy logiki działają też na Macu, ale skróty globalne, zasobnik,
-schowek z obrazkami i autostart są tylko na Windowsie.
+**Requirements:** Python 3.12. The code and logic tests also run on a Mac, but global shortcuts, the tray,
+the image clipboard and autostart are Windows-only.
 
 ```powershell
 cd windows
 py -3.12 -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements-dev.txt
-python -m fastqr            # uruchomienie
-python -m pytest            # testy
+python -m fastqr            # run
+python -m pytest            # tests
 pip install pyinstaller
 python packaging\build.py   # dist\upload\FastQR-Windows.exe
 ```
 
-Testy Pythona (25) sprawdzają rozpoznawanie zawartości (te same przypadki co w Swifcie), tworzenie
-kodów i ich odczyt przez skaner (polskie znaki, emoji, Wi-Fi, kilka kodów na jednym „ekranie”),
-zasady nagrywania skrótów (w tym polskie znaki pod Ctrl+Alt), zapis ustawień i otwieranie
-każdego okna. Budowanie `.exe` kończy się testem spakowanego programu: odczytuje kod, który sam
-zrobił, i sprawdza, czy ma czcionki.
+The Python tests check content recognition (the same cases as in Swift), creating codes and reading
+them with the scanner (Polish characters, emoji, Wi-Fi, several codes on one “screen”), shortcut
+recording rules (including Polish characters under Ctrl+Alt), saving settings, the translations
+(every key in English and Polish, matching placeholders, language switch and its saved setting)
+and opening every window. Building the `.exe` ends with a test of the packaged program: it reads a code
+it made itself and checks that it has the fonts.
 
-### Wspólne
+### Common
 
-**Projekt Xcode** powstaje z `project.yml` narzędziem [XcodeGen](https://github.com/yonaskolb/XcodeGen).
-Po dodaniu nowych plików: `xcodegen generate`.
+**The Xcode project** is generated from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+After adding new files: `xcodegen generate`.
 
-**Ikona** powstaje skryptem (PNG do aplikacji i SVG na stronę):
+**The icon** is made by a script (PNG for the app and SVG for the website):
 
 ```bash
 swift scripts/make_icon.swift FastQR/Assets.xcassets/AppIcon.appiconset assets/icon.svg
 ```
 
-## Jak to działa (architektura)
+## Architecture
 
 ```
 FastQR/
 ├── App/
-│   ├── FastQRApp.swift     // @main, MenuBarExtra (menu w pasku menu)
-│   └── AppModel.swift          // obie akcje, Ustawienia, nagrywanie skrótów, powitanie, zgoda na ekran
+│   ├── FastQRApp.swift         // @main, MenuBarExtra (the menu bar menu)
+│   └── AppModel.swift          // both actions, Settings, shortcut recording, welcome, screen permission
 ├── QR/
-│   ├── QRGenerator.swift       // tekst → siatka modułów → ostry PNG z marginesem
-│   ├── QRDetector.swift        // Vision: szukanie kodów na obrazku (+ cztery części ekranu)
-│   ├── ScreenScanner.swift     // ScreenCaptureKit: zrzut każdego monitora w pamięci
-│   ├── Payload.swift           // link, e-mail, telefon, Wi-Fi albo tekst
-│   └── Clipboard.swift         // odczyt tekstu, zapis tekstu lub PNG
+│   ├── QRGenerator.swift       // text → module grid → sharp PNG with margin
+│   ├── QRDetector.swift        // Vision: finding codes in an image (+ four parts of the screen)
+│   ├── ScreenScanner.swift     // ScreenCaptureKit: in-memory capture of every monitor
+│   ├── Payload.swift           // link, e-mail, phone, Wi-Fi or text
+│   └── Clipboard.swift         // reading text, writing text or PNG
 ├── Hotkeys/
-│   ├── HotKeyCenter.swift      // globalne skróty (Carbon RegisterEventHotKey)
-│   └── Shortcut.swift          // model skrótu, nazwy klawiszy, zasady nagrywania
+│   ├── HotKeyCenter.swift      // global shortcuts (Carbon RegisterEventHotKey)
+│   └── Shortcut.swift          // shortcut model, key names, recording rules
 ├── Panels/
-│   ├── PanelController.swift   // pływające okienko jak Spotlight (NSPanel)
-│   ├── GeneratorView.swift     // okienko z kodem
-│   └── ScanResultView.swift    // wynik skanowania i komunikaty
+│   ├── PanelController.swift   // floating window like Spotlight (NSPanel)
+│   ├── GeneratorView.swift     // the code window
+│   └── ScanResultView.swift    // scan result and messages
 ├── Settings/
-│   ├── SettingsStore.swift     // ustawienia w UserDefaults
-│   ├── SettingsView.swift      // okno Ustawień
-│   └── ShortcutRecorder.swift  // pole do nagrania skrótu
-├── Support/                    // motyw, kontrolki w stylu strony, UpdateChecker (aktualizacje z GitHuba)
-└── Resources/Fonts/            // Space Grotesk i JetBrains Mono (OFL)
+│   ├── SettingsStore.swift     // settings in UserDefaults (including the language)
+│   ├── SettingsView.swift      // the Settings window
+│   └── ShortcutRecorder.swift  // field for recording a shortcut
+├── Support/                    // theme, website-style controls, L10n (English/Polish texts),
+│                               // UpdateChecker (updates from GitHub)
+└── Resources/Fonts/            // Space Grotesk and JetBrains Mono (OFL)
 ```
 
-**Tworzenie kodu.** `CIQRCodeGenerator` (Core Image) dostaje tekst w UTF-8 i wybraną korekcję.
-Jego wynik (1 piksel = 1 moduł) jest zamieniany na siatkę modułów, a potem rysowany od nowa
-z całkowitą liczbą pikseli na moduł i marginesem 4 modułów, jak wymaga standard. Dlatego kod jest
-ostry w każdym rozmiarze i czytniki łatwo go znajdują. Długość jest sprawdzana przed generowaniem,
-więc za długi tekst daje czytelny komunikat zamiast pustego obrazka.
+**Creating a code.** `CIQRCodeGenerator` (Core Image) gets the text as UTF-8 and the chosen correction.
+Its output (1 pixel = 1 module) is turned into a module grid and then redrawn with a whole number of
+pixels per module and a 4-module margin, as the standard requires. That's why the code is sharp at any
+size and readers find it easily. The length is checked before generating, so text that is too long gives
+a clear message instead of an empty image.
 
-**Skanowanie.** `SCScreenshotManager` (ScreenCaptureKit) robi zrzut każdego monitora w pełnej
-rozdzielczości (najpierw tego z kursorem), bez kursora i bez okienek samej aplikacji.
-`VNDetectBarcodesRequest` (Vision) szuka kodów QR i Micro QR. Gdy na całym ekranie nic nie znajdzie,
-szuka jeszcze w czterech zachodzących na siebie częściach, bo przy zmniejszaniu obrazu z monitora 5K
-mały kod mógłby zniknąć. Wyniki są bez powtórzeń i ułożone od góry ekranu.
+**Scanning.** `SCScreenshotManager` (ScreenCaptureKit) captures every monitor at full resolution
+(the one with the cursor first), without the cursor and without the app's own windows.
+`VNDetectBarcodesRequest` (Vision) looks for QR and Micro QR codes. When it finds nothing on the whole
+screen, it also searches four overlapping parts, because shrinking an image from a 5K monitor could make
+a small code disappear. Results have no duplicates and are ordered from the top of the screen.
 
-**Skróty.** `RegisterEventHotKey` (Carbon) działa w każdej aplikacji i nie wymaga uprawnień
-Dostępności. Podczas nagrywania nowego skrótu stare są chwilowo wyłączone, żeby dało się nagrać ten sam
-skrót jeszcze raz. Nagrywanie działa tylko w oknie Ustawień i kończy się przy jego zamknięciu.
+**Shortcuts.** `RegisterEventHotKey` (Carbon) works in every app and needs no Accessibility
+permission. While a new shortcut is being recorded, the old ones are briefly off, so the same shortcut
+can be recorded again. Recording works only in the Settings window and ends when it closes.
 
-**Okienka.** `NSPanel` z `.nonactivatingPanel`, jak Spotlight: przyjmuje klawiaturę, ale nie aktywuje
-aplikacji, więc po zamknięciu fokus od razu wraca do poprzedniej aplikacji. Pojawia się na monitorze,
-na którym jest kursor.
+**Windows.** `NSPanel` with `.nonactivatingPanel`, like Spotlight: it takes the keyboard but doesn't
+activate the app, so after closing, focus goes straight back to the previous app. It appears on the
+monitor with the cursor.
 
-**Wersja na Windows** (`windows/fastqr/`) ma te same części w Pythonie:
+**Translations.** Every UI text has a key in `L10n.swift` (Swift) and `i18n.py` (Python), with the
+same keys in English and Polish. The current language is observable, so SwiftUI views redraw as soon
+as it changes; on Windows the Settings window is rebuilt and the tray menu reads its labels anew.
+
+**The Windows version** (`windows/fastqr/`) has the same parts in Python:
 
 ```
 windows/
 ├── fastqr/
-│   ├── app.py              // obie akcje, okienka, skanowanie w tle, powitanie
-│   ├── qr.py               // segno: tekst → siatka modułów → ostry PNG z marginesem
-│   ├── scanner.py          // mss: zrzut każdego monitora w pamięci; zxing-cpp: szukanie kodów
-│   ├── payload.py          // link, e-mail, telefon, Wi-Fi albo tekst
-│   ├── shortcut.py         // model skrótu (RegisterHotKey), nazwy klawiszy, zasady nagrywania
-│   ├── winsys.py           // WinAPI: skróty globalne, schowek, autostart, jedna kopia programu
-│   ├── panels.py           // pływające okienka (customtkinter)
-│   ├── settings_window.py  // okno Ustawień
-│   ├── settings.py         // ustawienia w JSON
-│   ├── tray.py             // ikona w zasobniku (pystray)
-│   ├── theme.py, fonts.py  // motyw czarno-czerwony i czcionki strony
-│   └── assets/             // ikona i czcionki
+│   ├── app.py              // both actions, windows, background scanning, welcome, language switch
+│   ├── qr.py               // segno: text → module grid → sharp PNG with margin
+│   ├── scanner.py          // mss: in-memory capture of every monitor; zxing-cpp: finding codes
+│   ├── payload.py          // link, e-mail, phone, Wi-Fi or text
+│   ├── shortcut.py         // shortcut model (RegisterHotKey), key names, recording rules
+│   ├── winsys.py           // WinAPI: global shortcuts, clipboard, autostart, single instance
+│   ├── panels.py           // floating windows (customtkinter)
+│   ├── settings_window.py  // the Settings window
+│   ├── settings.py         // settings in JSON
+│   ├── i18n.py             // English/Polish texts, t() and the current language
+│   ├── tray.py             // tray icon (pystray)
+│   ├── theme.py, fonts.py  // black-and-red theme and the website fonts
+│   └── assets/             // icon and fonts
 ├── tests/                  // pytest
 └── packaging/              // PyInstaller → FastQR-Windows.exe
 ```
 
-Skróty używają `RegisterHotKey` we własnym wątku z pętlą komunikatów, a kliknięcia z zasobnika
-i wyniki skanowania trafiają do okien przez kolejkę, bo Tk działa tylko w jednym wątku.
-Okienko z kodem rysuje obrazek od razu w docelowej liczbie pikseli, z całkowitą liczbą pikseli
-na moduł, więc kod jest ostry także przy skalowaniu ekranu 125% czy 150%.
+Shortcuts use `RegisterHotKey` in their own thread with a message loop, and tray clicks and scan
+results reach the windows through a queue, because Tk works in a single thread only.
+The code window draws the image directly at the target pixel size, with a whole number of pixels
+per module, so the code stays sharp at 125% or 150% display scaling.
 
-**Rozpoznawanie zawartości.** `Payload` sprawdza początek tekstu (`http(s)://`, `mailto:`, `tel:`,
-`WIFI:`). Format Wi-Fi jest rozbierany z obsługą znaków zabezpieczonych `\` (`\;`, `\:`, `\\`).
+**Content recognition.** `Payload` checks the start of the text (`http(s)://`, `mailto:`, `tel:`,
+`WIFI:`). The Wi-Fi format is parsed with support for `\`-escaped characters (`\;`, `\:`, `\\`).
 
-## Wydawanie nowej wersji
+## Releasing a new version
 
-Workflow [`release.yml`](.github/workflows/release.yml) w GitHub Actions uruchamia testy, buduje
-**uniwersalną** aplikację na Maca (Apple Silicon + Intel) oraz `.exe` na Windowsa i publikuje
-`FastQR-macOS.zip` i `FastQR-Windows.exe` w Releases:
+The [`release.yml`](.github/workflows/release.yml) workflow in GitHub Actions runs the tests, builds a
+**universal** Mac app (Apple Silicon + Intel) and the Windows `.exe`, and publishes
+`FastQR-macOS.zip` and `FastQR-Windows.exe` in Releases:
 
 ```bash
 git tag v1.0.1
 git push --tags
 ```
 
-Numer wersji aplikacji jest brany z tagu. Uruchomienie ręczne (**Actions → release → Run workflow**)
-tylko buduje, bez publikowania.
+The app's version number comes from the tag. A manual run (**Actions → release → Run workflow**)
+only builds, without publishing.
 
-## Odinstalowanie
+## Uninstall
 
 **macOS:**
 
-1. Menu w pasku menu → **Zakończ**.
-2. Usuń `FastQR.app` z folderu **Aplikacje**.
-3. Usuń ustawienia:
+1. Menu bar menu → **Quit**.
+2. Delete `FastQR.app` from **Applications**.
+3. Delete the settings:
 
    ```bash
    defaults delete pl.smileyy.FastQR
    ```
 
-4. Opcjonalnie usuń aplikację z listy w **Prywatność i ochrona → Nagrywanie ekranu i dźwięku z systemu**.
+4. Optionally remove the app from **Privacy & Security → Screen & System Audio Recording**.
 
 **Windows:**
 
-1. Ikona w zasobniku → **Zakończ** (jeśli był włączony autostart, najpierw wyłącz go w Ustawieniach).
-2. Usuń `FastQR-Windows.exe`.
-3. Usuń folder z ustawieniami: wpisz `%APPDATA%\FastQR` w pasku adresu Eksploratora i skasuj folder.
+1. Tray icon → **Quit** (if autostart was on, turn it off in Settings first).
+2. Delete `FastQR-Windows.exe`.
+3. Delete the settings folder: type `%APPDATA%\FastQR` in the Explorer address bar and delete the folder.
 
-## Licencja
+## License
 
-[MIT](LICENSE): możesz używać, zmieniać i rozpowszechniać ten kod, jeśli zostawisz informację o autorze.
+[MIT](LICENSE): you may use, change and distribute this code as long as you keep the author notice.
 
-Czcionki [Space Grotesk](https://github.com/floriankarsten/space-grotesk) i
-[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) są na licencji SIL Open Font License
-(pliki licencji w `FastQR/Resources/Fonts` i `windows/fastqr/assets/fonts`).
+The fonts [Space Grotesk](https://github.com/floriankarsten/space-grotesk) and
+[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) are under the SIL Open Font License
+(license files in `FastQR/Resources/Fonts` and `windows/fastqr/assets/fonts`).
 
 ---
 
-<p align="center">Zrobione przez <a href="https://smileyypk.github.io">Smileyy</a> · więcej aplikacji na <a href="https://smileyypk.github.io">smileyypk.github.io</a></p>
+<p align="center">Made by <a href="https://smileyypk.github.io">Smileyy</a> · more apps at <a href="https://smileyypk.github.io">smileyypk.github.io</a></p>
