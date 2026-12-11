@@ -24,7 +24,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         // Testy jednostkowe uruchamiają aplikację jako gospodarza — bez skrótów i paneli.
         guard NSClassFromString("XCTestCase") == nil else { return }
-        AppModel.shared.start()
+        let hub = HubArguments(CommandLine.arguments.dropFirst())
+        if let language = hub.language {
+            AppModel.shared.setLanguage(language)  // zapis jak wybór w Ustawieniach
+        }
+        AppModel.shared.start(openSettings: hub.settings)
+    }
+}
+
+/// Argumenty, z którymi SmileyyHub uruchamia moduły: `--settings` (od razu Ustawienia)
+/// i `--language en|pl` (język interfejsu, zapisywany). Nieznany język jest pomijany.
+struct HubArguments {
+    var settings = false
+    var language: AppLanguage?
+
+    init<S: Sequence>(_ arguments: S) where S.Element == String {
+        var iterator = arguments.makeIterator()
+        while let argument = iterator.next() {
+            var value: String?
+            if argument == "--settings" {
+                settings = true
+            } else if argument == "--language" {
+                value = iterator.next()
+            } else if argument.hasPrefix("--language=") {
+                value = String(argument.dropFirst("--language=".count))
+            }
+            if let value, let language = AppLanguage(rawValue: value.lowercased()) {
+                self.language = language
+            }
+        }
     }
 }
 

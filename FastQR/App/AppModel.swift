@@ -23,7 +23,8 @@ final class AppModel {
     private(set) var updateRelease: AppRelease?
     @ObservationIgnored private var announcedUpdate = ""
 
-    func start() {
+    /// - Parameter openSettings: SmileyyHub „Open full settings”: od razu Ustawienia (powitanie przy następnym starcie).
+    func start(openSettings: Bool = false) {
         hotkeys.onAction = { [weak self] action in
             switch action {
             case .generate: self?.generateFromClipboard()
@@ -31,7 +32,11 @@ final class AppModel {
             }
         }
         applyShortcuts()
-        showWelcomeOnFirstLaunch()
+        if openSettings {
+            showSettings()
+        } else {
+            showWelcomeOnFirstLaunch()
+        }
         if UpdateChecker.autoCheckAllowed {
             // FastQR działa w pasku menu całymi dniami: sprawdzamy przy starcie i raz na dobę.
             Task { [weak self] in

@@ -85,3 +85,25 @@ final class L10nTests: XCTestCase {
         XCTAssertEqual(SettingsStore(defaults: defaults).language, .en)
     }
 }
+
+/// Argumenty od SmileyyHub: `--settings` i `--language en|pl`.
+final class HubArgumentsTests: XCTestCase {
+    func testNothing() {
+        let hub = HubArguments([String]())
+        XCTAssertFalse(hub.settings)
+        XCTAssertNil(hub.language)
+    }
+
+    func testSettingsAndLanguage() {
+        let hub = HubArguments(["--language", "pl", "--settings"])
+        XCTAssertTrue(hub.settings)
+        XCTAssertEqual(hub.language, .pl)
+        XCTAssertEqual(HubArguments(["--language=EN"]).language, .en)
+    }
+
+    func testUnknownOrMissingLanguageIsIgnored() {
+        XCTAssertNil(HubArguments(["--language", "de"]).language)
+        XCTAssertNil(HubArguments(["--language"]).language)
+        XCTAssertTrue(HubArguments(["-psn_0_1", "--settings"]).settings)
+    }
+}
