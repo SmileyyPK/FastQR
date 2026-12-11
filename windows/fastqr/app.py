@@ -14,6 +14,8 @@ import customtkinter as ctk
 
 from . import APP_NAME, REPO, __version__, i18n, scanner, updates, winsys
 from .fonts import load_fonts
+from .hub import HubArgs
+from .hub import parse as parse_hub_args
 from .i18n import t
 from .panels import Action, GeneratorPanel, MessagePanel, Panel, ScanPanel
 from .settings import Settings
@@ -248,12 +250,15 @@ class FastQRApp:
 
     # ---------- start / koniec ----------
 
-    def run(self) -> None:
+    def run(self, open_settings: bool = False) -> None:
         self.apply_shortcuts()
         if winsys.IS_WINDOWS:
             self.tray.start()
         self.root.after(40, self._pump)
-        self.root.after(300, self._welcome)
+        if open_settings:  # SmileyyHub „Open full settings”: od razu Ustawienia (powitanie przy następnym starcie)
+            self.root.after(300, self.show_settings)
+        else:
+            self.root.after(300, self._welcome)
         if updates.auto_check_allowed():
             self.root.after(5000, self.check_updates)
         try:
@@ -267,11 +272,22 @@ class FastQRApp:
         self.root.quit()
 
 
+def apply_hub_args(args: list, settings: Settings) -> HubArgs:
+    """SmileyyHub uruchamia moduły z --language en|pl (zapisujemy jak wybór w Ustawieniach) i --settings."""
+    hub = parse_hub_args(args)
+    if hub.language and settings.language != hub.language:
+        settings.language = hub.language
+        settings.save()
+    return hub
+
+
 def run() -> None:
+    settings = Settings.load()
+    hub = apply_hub_args(sys.argv[1:], settings)
     if not winsys.single_instance():
         # FastQR już działa – druga kopia nie dostałaby skrótów; pokazujemy tylko podpowiedź.
         import ctypes
-        i18n.set_language(Settings.load().language)
+        i18n.set_language(settings.language)
         ctypes.windll.user32.MessageBoxW(None, t("already_running"), "FastQR", 0x40)
         return
-    FastQRApp().run()
+    FastQRApp(settings).run(open_settings=hub.settings)
