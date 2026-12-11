@@ -273,6 +273,10 @@ permission row (Windows doesn't need one). The language is stored as `"language"
 in `settings.json`; on a Mac in `UserDefaults` under the `language` key. Without a saved choice
 the app is in English.
 
+**Started from [SmileyyHub](https://github.com/SmileyyPK/SmileyyHub).** The hub passes `--language en|pl`
+(saved like the **Language** switch) and, for **Open full settings**, `--settings`: the Settings window opens
+right after start. The same on macOS and Windows.
+
 ## How much text fits in a QR code
 
 The higher the error correction, the larger the part of the code that may be covered, e.g. by a logo or
