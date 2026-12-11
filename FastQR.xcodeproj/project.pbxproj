@@ -14,6 +14,7 @@
 		28DBACCDF71A499E5BEAB191 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA90DCDEB856F76EFB2BB1AA /* AppModel.swift */; };
 		29998112B0DB2CC4AE5BD7DC /* JetBrainsMono-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F281EECF9C513DD4516313FF /* JetBrainsMono-Medium.ttf */; };
 		2CE67709EF50212FF02B8A80 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0416BDD8C8D4D1A5C33ABA8A /* SettingsView.swift */; };
+		31A29C91C8AC7D1DE751A266 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18191B27C398AC5FFED06601 /* L10n.swift */; };
 		36594A85BBE8DA99C48D92C0 /* UpdateCheckerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F772EBE0199D9CAF4E12C763 /* UpdateCheckerTests.swift */; };
 		370E249B258DC14E2936DF9C /* Clipboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111121A86669E9C9204850CF /* Clipboard.swift */; };
 		3AFA425C490E5DE9F37DC5D2 /* PayloadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 931BF7B0B063F1A94D53FBB7 /* PayloadTests.swift */; };
@@ -60,6 +61,7 @@
 		111121A86669E9C9204850CF /* Clipboard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Clipboard.swift; sourceTree = "<group>"; };
 		123A49F42609C5B485436B8E /* Payload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Payload.swift; sourceTree = "<group>"; };
 		145AA7EA28FF03B552CD953A /* SpaceGrotesk-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Regular.ttf"; sourceTree = "<group>"; };
+		18191B27C398AC5FFED06601 /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
 		1F5927BEB0EA58CDD0505C35 /* ScanResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanResultView.swift; sourceTree = "<group>"; };
 		252B5694B5684E70777FBE5D /* Shortcut.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shortcut.swift; sourceTree = "<group>"; };
 		26226233678861B4FA2F4F8B /* FastQRApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FastQRApp.swift; sourceTree = "<group>"; };
@@ -118,6 +120,7 @@
 		259CC2C253C0CB2C8E736D82 /* Support */ = {
 			isa = PBXGroup;
 			children = (
+				18191B27C398AC5FFED06601 /* L10n.swift */,
 				B40D4A593A81233FBFD9135A /* Theme.swift */,
 				10C65CB87C2FB58B6A5E0EAE /* ThemeControls.swift */,
 				7EE4DCB40AB0AE603C97BF74 /* UpdateChecker.swift */,
@@ -340,6 +343,7 @@
 				94E7D19F17B8A461948D1138 /* FastQRApp.swift in Sources */,
 				5D1E8E2877B38C7579F1D814 /* GeneratorView.swift in Sources */,
 				F9E731D65F55B2E9990DC368 /* HotKeyCenter.swift in Sources */,
+				31A29C91C8AC7D1DE751A266 /* L10n.swift in Sources */,
 				7E4CC1816A01A4B7308ACFE4 /* PanelController.swift in Sources */,
 				FB364FCAFAFD17CF4347F2CA /* Payload.swift in Sources */,
 				0FB5E4B061454CD53B77C5E7 /* QRDetector.swift in Sources */,

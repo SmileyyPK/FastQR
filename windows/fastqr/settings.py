@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
 
+from . import i18n
 from .qr import CORRECTIONS
 from .shortcut import GENERATE_DEFAULT, SCAN_DEFAULT, Shortcut
 
@@ -27,6 +28,7 @@ class Settings:
     correction: str = "M"
     copy_scan_result: bool = True  # jeden znaleziony kod od razu trafia do schowka
     welcome_shown: bool = False
+    language: str = i18n.DEFAULT  # "en" (default) or "pl"; no saved choice means English
     # None = skrót wyłączony
     shortcuts: dict[str, Optional[Shortcut]] = field(default_factory=lambda: dict(DEFAULTS))
 
@@ -45,6 +47,7 @@ class Settings:
         if isinstance(data.get("copy_scan_result"), bool):
             settings.copy_scan_result = data["copy_scan_result"]
         settings.welcome_shown = bool(data.get("welcome_shown", False))
+        settings.language = i18n.normalize(data.get("language"))
         stored = data.get("shortcuts")
         if isinstance(stored, dict):
             for action in ACTIONS:
@@ -60,6 +63,7 @@ class Settings:
             "correction": self.correction,
             "copy_scan_result": self.copy_scan_result,
             "welcome_shown": self.welcome_shown,
+            "language": self.language,
             "shortcuts": {a: (s.to_json() if s else None) for a, s in self.shortcuts.items()},
         }
         try:

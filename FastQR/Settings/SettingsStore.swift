@@ -25,8 +25,17 @@ final class SettingsStore {
         didSet { save(scanShortcut, forKey: Keys.scanShortcut) }
     }
 
+    /// Język interfejsu; bez zapisanego wyboru — angielski. Zmiana działa od razu (`L10n.shared`).
+    var language: AppLanguage {
+        didSet {
+            defaults.set(language.rawValue, forKey: AppLanguage.defaultsKey)
+            L10n.shared.language = language
+        }
+    }
+
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+        language = AppLanguage.stored(in: defaults)
         correction = defaults.string(forKey: Keys.correction).flatMap(QRCorrection.init(rawValue:)) ?? .medium
         copyScanResult = defaults.object(forKey: Keys.copyScanResult) as? Bool ?? true
         generateShortcut = Self.load(from: defaults, key: Keys.generateShortcut, fallback: .generateDefault)
