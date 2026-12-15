@@ -92,7 +92,8 @@ Polish is one click away in Settings.
 - 🌐 **English or Polish.** English by default; switch to Polski in **Settings → System → Language**.
   The change applies immediately.
 - 🔔 **Update notice.** At launch and once a day it checks GitHub for a new version and shows a
-  window with a **Download** button. Manually: **Check for Updates…** in the menu.
+  window with an **Update now** button: FastQR downloads it, checks it, replaces itself and opens again.
+  Manually: **Check for Updates…** in the menu.
 - 🌑 **Black-and-red look** like the website [smileyypk.github.io](https://smileyypk.github.io).
 
 ## 📥 Download
@@ -229,7 +230,7 @@ Click the QR code icon next to the clock:
 | **QR Code from Typed Text…** | an empty window where you type the text |
 | **Scan QR Code on Screen** | same as ⌃⌥S |
 | **Settings…** | the settings window (⌘, while the menu is open) |
-| **Check for Updates…** | asks GitHub for a new version; when there is one, the item becomes **Download New Version** |
+| **Check for Updates…** | asks GitHub for a new version; when there is one, the item becomes **Update to … now** |
 | **Quit** | quits the app |
 
 ## Keyboard shortcuts
@@ -483,7 +484,7 @@ FastQR/
 │   ├── SettingsView.swift      // the Settings window
 │   └── ShortcutRecorder.swift  // field for recording a shortcut
 ├── Support/                    // theme, website-style controls, L10n (English/Polish texts),
-│                               // UpdateChecker (updates from GitHub)
+│                               // UpdateChecker (updates from GitHub), SelfUpdater (one-click update)
 └── Resources/Fonts/            // Space Grotesk and JetBrains Mono (OFL)
 ```
 
