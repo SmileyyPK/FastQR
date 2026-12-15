@@ -100,7 +100,7 @@ def test_update_check_shows_panel_and_menu(app, monkeypatch):
         app._tasks.get_nowait()()
     pump(app)
     assert isinstance(app.panel, MessagePanel)
-    assert app.update_menu_title() == "Download new version 9.0.0…"
+    assert app.update_menu_title() == "Update to 9.0.0 now"
     app.close_panel()
 
 

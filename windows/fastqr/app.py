@@ -12,7 +12,7 @@ from typing import Callable, Optional
 
 import customtkinter as ctk
 
-from . import APP_NAME, REPO, __version__, i18n, scanner, updates, winsys
+from . import APP_NAME, REPO, __version__, i18n, scanner, selfupdate, updates, winsys
 from .fonts import load_fonts
 from .hub import HubArgs
 from .hub import parse as parse_hub_args
@@ -32,6 +32,8 @@ class FastQRApp:
         self.root.withdraw()  # główne okno jest niewidoczne – są tylko okienka i Ustawienia
         self.settings = settings or Settings.load()
         i18n.set_language(self.settings.language)
+        selfupdate.language = i18n.get_language
+        self._update_busy = ""
         self.clipboard = winsys.Clipboard(self.root)
         self.hotkeys = winsys.HotKeys(lambda action: self.call_soon(lambda: self.run_action(action)))
         self.tray = Tray(self)
@@ -214,15 +216,32 @@ class FastQRApp:
     # ---------- aktualizacje ----------
 
     def update_menu_title(self) -> str:
+        if self._update_busy:
+            return self._update_busy
         if self.update_release:
-            return t("menu.download_update", version=self.update_release.version)
+            return selfupdate.t("install_version", version=self.update_release.version)
         return t("menu.check_updates")
 
     def update_clicked(self) -> None:
         if self.update_release:
-            self._open(self.update_release.download_url)
+            self.install_update(self.update_release)
         else:
             self.check_updates(manual=True)
+
+    def install_update(self, release: updates.Release) -> None:
+        """Pobiera nową wersję, podmienia aplikację i uruchamia ją ponownie (bez możliwości: przeglądarka)."""
+        if selfupdate.update_or_open(
+                release, self._open, lambda text: self.call_soon(lambda: self._self_update("status", text)),
+                lambda: self.call_soon(self.quit),
+                on_failed=lambda text: self.call_soon(lambda: self._self_update("failed", text))):
+            self._self_update("status", selfupdate.t("downloading", percent=0))
+
+    def _self_update(self, kind: str, text: str) -> None:
+        self._update_busy = "" if kind == "failed" else text
+        self.tray.refresh()
+        if kind == "failed":
+            self.message(t("update.header"), t("update.failed_title"), text,
+                         [Action(t("common.done"), self.close_panel, primary=True)])
 
     def check_updates(self, manual: bool = False) -> None:
         updates.check_in_background(
@@ -241,7 +260,8 @@ class FastQRApp:
             self._update_announced = found.version
             self.message(t("update.header"), t("update.new_title", version=found.version),
                          t("update.new_text"),
-                         [Action(t("update.download"), lambda: self._open(found.download_url), primary=True),
+                         [Action(selfupdate.t("install"), lambda: (self.close_panel(), self.install_update(found)),
+                                 primary=True),
                           Action(t("update.later"), self.close_panel)])
         elif manual:
             self.message(t("update.header"), t("update.failed_title") if error else t("update.latest_title"),

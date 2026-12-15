@@ -21,6 +21,7 @@ final class AppModel {
 
     /// Nowsze wydanie z GitHuba (wtedy menu ma pozycję „Pobierz nową wersję”).
     private(set) var updateRelease: AppRelease?
+    private(set) var updateStatus = ""   // postęp aktualizacji jednym kliknięciem (pusty, gdy nic się nie dzieje)
     @ObservationIgnored private var announcedUpdate = ""
 
     /// - Parameter openSettings: SmileyyHub „Open full settings”: od razu Ustawienia (powitanie przy następnym starcie).
@@ -60,7 +61,10 @@ final class AppModel {
                     showMessage(header: L10n.t("update.header"),
                                 title: L10n.t("update.newTitle", ["version": release.version]),
                                 message: L10n.t("update.newText"),
-                                actions: [.init(title: L10n.t("update.download"), primary: true) { [weak self] in self?.downloadUpdate() },
+                                actions: [.init(title: SelfUpdater.installTitle, primary: true) { [weak self] in
+                                              self?.panels.close()
+                                              self?.downloadUpdate()
+                                          },
                                           .init(title: L10n.t("update.later")) { [weak self] in self?.panels.close() }])
                 }
             } else if manual {
@@ -76,8 +80,14 @@ final class AppModel {
         }
     }
 
+    /// Pobiera nową wersję, podmienia aplikację i uruchamia ją ponownie (bez możliwości: przeglądarka).
     func downloadUpdate() {
-        if let release = updateRelease { open(release.downloadURL) }
+        guard let release = updateRelease else { return }
+        SelfUpdater.updateOrOpen(release, status: { [weak self] in self?.updateStatus = $0 }, failed: { [weak self] text in
+            self?.updateStatus = ""
+            self?.showMessage(header: L10n.t("update.header"), title: L10n.t("update.failedTitle"), message: text,
+                              actions: [.init(title: L10n.t("common.done"), primary: true) { [weak self] in self?.panels.close() }])
+        })
     }
 
     // MARK: - Okna

@@ -71,8 +71,10 @@ private struct MenuContent: View {
         Divider()
         Button(L10n.t("menu.settings")) { model.showSettings() }
             .keyboardShortcut(",")
-        if let release = model.updateRelease {
-            Button(L10n.t("menu.downloadUpdate", ["version": release.version])) { model.downloadUpdate() }
+        if !model.updateStatus.isEmpty {
+            Button(model.updateStatus) {}.disabled(true)
+        } else if let release = model.updateRelease {
+            Button(SelfUpdater.installTitle(version: release.version)) { model.downloadUpdate() }
         } else {
             Button(L10n.t("menu.checkUpdates")) { Task { await model.checkForUpdates() } }
         }
